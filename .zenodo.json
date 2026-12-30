@@ -1,14 +1,14 @@
 {
-  "title": "The exact dimension of multiplicative Hilbert cubes in the shifted squares",
+  "title": "The maximum dimension of multiplicative Hilbert cubes in the shifted squares",
   "creators": [
     {
       "name": "Jang, Hyeyoon"
     }
   ],
-  "description": "We determine the maximum dimension of a multiplicative Hilbert cube contained in the shifted squares for the case k = 2 and n = 1 of Question 1.6 of Tsang and Yip. At most two distinct generators can exceed one. With the generator 1 allowed, the exact maximum dimension is three. Every three-dimensional presentation contains 1.\n\nFor the nine possible bases below 100, the proof uses a height bound and a continued fraction descent. For larger bases, eight auxiliary integers must vanish, while normalized minors rule out their simultaneous vanishing.\n\nThe archive includes the 22-page preprint, its LaTeX source, the complete formalization in 275 Lean 4.33.1 modules, verification scripts and reproduction instructions. The manuscript is in paper/Hilbert-Cubes-Eight-Preprint.pdf. See REPRODUCE.md for the verification procedure.\n\nChatGPT (OpenAI) assisted with the mathematics, formalization, computation, writing and literature search. Claude (Anthropic) assisted with checking the Lean build and reviewing the manuscript. The preprint has not been peer reviewed. No priority claim is made.\n\nThe manuscript and documentation are licensed under CC BY 4.0, the Lean sources under Apache 2.0, and the Python scripts under the MIT License. See LICENSE.md for the scope of each license.",
+  "description": "We give a computer-assisted proof that a multiplicative Hilbert cube in the shifted squares has at most two distinct generators greater than one. This bound is sharp. The definition preceding Question 1.6 of Tsang and Yip permits 1 as a generator. For k = 2 and n = 1 the maximum dimension is therefore three, and every presentation attaining it includes 1.\n\nFor the nine possible bases below 100 we use a height bound and a continued fraction descent. For larger bases we prove that eight auxiliary integers must vanish and rule out simultaneous vanishing using normalized cofactors of sixteen integer matrices.\n\nVersion 1.1.0 clarifies the dimension convention and intermediate inequalities. Section 1.1 gives a short four-generator argument using a 4 × 4 determinant and compares it with a three-row estimate of Hughes. The proof of the sharp bound uses neither estimate. All 275 Lean modules are unchanged from version 1.0.0.\n\nThe archive includes the 23-page unrefereed preprint (paper/Hilbert-Cubes-Eight-Preprint.pdf), its LaTeX source, the Lean 4.33.1 formalization, verification scripts and REPRODUCE.md. The eight auxiliary polynomials are specified in lean/Polynomials.tsv.\n\nChatGPT (OpenAI) assisted with the mathematical arguments, formalization, computation, writing and literature search. Claude (Anthropic) assisted with verification of the Lean formalization and review of the manuscript. This preprint has not been peer reviewed.\n\nThe manuscript and documentation are licensed under CC BY 4.0, the Lean sources under Apache 2.0, and the Python scripts under the MIT License. See LICENSE.md for the scope of each license.",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "access_right": "open",
   "language": "eng",
   "keywords": [
@@ -23,6 +23,18 @@
   "related_identifiers": [
     {
       "identifier": "10.1007/s40993-026-00709-2",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://github.com/drhyeyoon-svg/hilbert-cubes-shifted-squares/releases/tag/v1.1.0",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.5281/zenodo.25747334",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.48550/arXiv.2604.05459",
       "relation": "references"
     }
   ],

@@ -10,7 +10,7 @@
 \definecolor{ink}{HTML}{163D47}
 \definecolor{link}{HTML}{006764}
 \usepackage[unicode,colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link,
-    pdftitle={The exact dimension of multiplicative Hilbert cubes in the shifted squares},
+    pdftitle={The maximum dimension of multiplicative Hilbert cubes in the shifted squares},
     pdfauthor={Hyeyoon Jang},bookmarksnumbered=true]{hyperref}
 \urlstyle{tt}
 \newcommand{\N}{\mathbb N}
@@ -27,8 +27,8 @@
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{ink}Multiplicative Hilbert cubes in the shifted squares}
-\fancyhead[R]{\small\color{ink}Eight-polynomial proof}
+\fancyhead[L]{\small\color{ink}Multiplicative Hilbert cubes in shifted squares}
+\fancyhead[R]{\small\color{ink}H. Jang \enspace / \enspace v1.1.0}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
 \setlength{\emergencystretch}{2em}
@@ -41,27 +41,30 @@
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-{\small\sffamily\color{ink} UNREFEREED PREPRINT \enspace / \enspace 30 DECEMBER 2026}\\[12pt]
-{\LARGE\bfseries\color{ink} The exact dimension of multiplicative\\[3pt]
+{\small\sffamily\color{ink} UNREFEREED PREPRINT \enspace / \enspace v1.1.0 \enspace / \enspace 30 DECEMBER 2026}\\[10pt]
+{\LARGE\bfseries\color{ink} The maximum dimension of multiplicative\\[3pt]
 Hilbert cubes in the shifted squares\par}
-\vspace{9pt}
+\vspace{7pt}
 {\large Hyeyoon Jang}
 \end{center}
 \begin{abstract}
-A multiplicative Hilbert cube contained in
-\(\{x^2-1:x\in\mathbb Z_{>0}\}\) has at most two distinct generators greater than one. This bound is
-sharp. Tsang and Yip allow \(1\) among the distinct positive generators.
-For \(k=2,\ n=1\) the maximum dimension in their Question~1.6 is therefore
-three, and every presentation of dimension three includes \(1\).
-We prove that for integers \(m>0\) and \(1<p<q<r\), the eight numbers
-\(mp^iq^jr^\ell+1\), \(i,j,\ell\in\{0,1\}\), cannot all be squares.
-We derive inequalities for the ratios of the generators. For \(m\ge100\)
-these force eight auxiliary integers to vanish. We reduce their residues
-to sixteen integer matrices and use the gcds of their minors to rule out
-simultaneous vanishing. For the
-nine smaller possible bases, a height bound and a continued fraction
-descent give finite certificates. The accompanying Lean~4 proofs include
-the arithmetic checks in both ranges.
+A multiplicative Hilbert cube contained in \(\{x^2-1:x\in\N\}\)
+has at most two distinct generators greater than one. This bound is sharp.
+The definition preceding Question~1.6 of Tsang and Yip permits \(1\)
+as a generator. Thus for \(k=2\) and \(n=1\) the maximum dimension is
+three, and every presentation attaining it includes \(1\).
+We give a computer-assisted proof that for integers \(m>0\) and
+\(1<p<q<r\), the eight numbers \(mp^iq^jr^\ell+1\) with
+\(i,j,\ell\in\{0,1\}\) cannot all be squares.
+For \(m\ge100\), bounds on the generators force eight auxiliary integers
+to vanish. We rule out simultaneous vanishing using the gcds of minors
+of sixteen integer matrices. For the nine smaller possible bases we use
+a height bound and a continued fraction descent. The Lean~4 formalization
+includes the arithmetic checks in both ranges.
+
+\smallskip\noindent\raggedright
+\textit{MSC 2020.} Primary 11B75, Secondary 11D72.\\
+\textit{Keywords.} Multiplicative Hilbert cubes, shifted squares, Diophantine equations, \mbox{determinants}, Lean~4.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -73,12 +76,15 @@ For a positive integer \(m\) and pairwise distinct positive integers
  H^\times(m;u_1,\ldots,u_d)
    =\left\{m\prod_{i\in I}u_i : I\subseteq\{1,\ldots,d\}\right\}.
 \]
-Following Tsang and Yip \cite[Question~1.6]{TY}, we count the \(d\)
-generators of this presentation. The empty product is \(1\). The base
-need not be distinct from the generators, and two different subsets
-may have the same product. For instance, adjoining \(1\) to a list
-which omits it increases the dimension by one and preserves the set
-of vertices.
+We call the elements of \(H^\times\) its \emph{vertices}. The empty
+product is \(1\), so the base \(m\) is a vertex. Distinct subsets may
+give equal products. The \emph{dimension} of the presentation
+\((m;u_1,\ldots,u_d)\) is \(d\), as in the definition preceding
+\cite[Question~1.6]{TY}, where \(a_0=m\) and \(a_i=u_i\) for \(1\le i\le d\).
+The base may equal a generator. Adjoining \(1\) to a list that omits it
+increases the dimension by one and preserves the vertex set.
+For the analogous convention on dimension for additive Hilbert cubes,
+see Bremner, Elsholtz and Ulas \cite[\S1]{BEU}.
 
 \begin{theorem}\label{thm:main}
 If \(H^\times(m;u_1,\ldots,u_d)\subseteq\mathcal S\), at most two generators exceed \(1\). Thus
@@ -118,35 +124,57 @@ This proves sharpness and the assertion about equality.
 \end{proof}
 \subsection{Relation to earlier results}
 
-Tsang and Yip ask for the largest dimension in \(\{x^k-n:x\in\N\}\)
-for each fixed \(k\ge2\) and \(n\ne0\). For \(k=2\) and
-\(2\le u_1<\cdots<u_d\), their Theorem~1.10 gives an upper bound
-depending on \(n\) and \(u_1\). The dependence on \(u_1\) persists
-for \(n=1\). A withdrawn manuscript by Alderliefste
-\cite[Theorem~7.6]{FA} bounds the number of non-torsion generators under a uniform curve point-count
-hypothesis. The exact maximum for \((k,n)=(2,1)\) requires excluding
-three generators greater than one while allowing any positive base.
+Tsang and Yip ask for the largest dimension of a multiplicative
+Hilbert cube contained in \(\{x^k-n:x\in\N\}\) for fixed \(k\ge2\)
+and \(n\ne0\). For \(k=2\) and \(2\le u_1<\cdots<u_d\), their
+Theorem~1.10 gives a bound depending on \(n\) and \(u_1\).
+The dependence on \(u_1\) persists for \(n=1\).
 
-We can deduce a bound of three generators greater than one from
-Hughes's determinant estimate \cite[p.~3, (2)]{Hughes}. Suppose
-\(1<p<q<r<s\) are generators. Put \(x=mr,\ y=ms,\ z=mrs\).
-Then \(q<x<y<z\), and \(it+1\) is a square for all
-\(i\in\{1,p,q\}\) and \(t\in\{x,y,z\}\). Applying that estimate
-with labels \(1,p,q\) gives
+\paragraph{Four generators and a determinant.}
+A short argument using the square-root determinant estimate from
+the author's work on OEIS A235334 \cite[Appendix~A, (A1)]{Jang}
+excludes four generators greater than one. Suppose \(1<p<q<r<s\)
+are generators. Split them into two pairs and set
 \[
-       mrs=z>7x^3y/q=7m^4r^3s/q,\qquad q>7m^3r^2,
+ A=(m,mp,mq,mpq),\qquad B=(1,r,s,rs),\qquad
+ D=\det\bigl[\sqrt{A_iB_j+1}\bigr]_{i,j=1}^4 .
 \]
-contrary to \(q<r\). With three generators, a split into one and two
-gives only two subset products on the smaller side, including the
-empty product. The same three-row estimate therefore does not apply
-to this split. Our proof is independent of both comparisons.
+Every entry is an integer by the subset conditions. Put
+\(x_i=1/A_{5-i}\), \(y_i=1/B_{5-i}\) and
+\(\Delta(w)=\prod_{i<j}(w_j-w_i)\).
+Both reciprocal lists are strictly increasing. Factoring
+\(\sqrt{A_i}\) from each row and \(\sqrt{B_j}\) from each column,
+then reversing both orders, gives
+\[
+ 0<|D|=m^2pqrs\,\bigl|\det[\sqrt{1+x_i y_j}]\bigr|
+       \le \frac{m^2pqrs}{128}\Delta(x)\Delta(y).
+\]
+For \(0<w_1<\cdots<w_4\), each difference is less than its larger
+endpoint, so \(\Delta(w)<w_2w_3^2w_4^3\). Thus
+\(\Delta(x)<1/(m^6p^2q)\) and \(\Delta(y)<1/(r^2s)\).
+This gives \(0<|D|<1/(128m^4pr)<1\), contradicting integrality.
 
-Related work asks which subset products lie in \(\mathcal S\)
+\paragraph{Comparison with a three-row estimate.}
+Hughes's unrefereed preprint \cite[p.~3, (2)]{Hughes} gives another
+way to exclude four generators. For positive integers
+\(a<b<c<x<y<z\) with \(it+1\) a square for every
+\(i\in\{a,b,c\}\), \(t\in\{x,y,z\}\), the estimate is \(z>7x^3y/c\).
+Take \((a,b,c)=(1,p,q)\) and \((x,y,z)=(mr,ms,mrs)\).
+Here \(q<mr\), and all nine square conditions hold. Hence
+\(mrs>7m^4r^3s/q\), or \(q>7m^3r^2\), contrary to \(q<r\).
+
+With only three generators, a split into groups of one and two
+gives just two subset products on the smaller side, including the
+empty product. Neither argument applies to this split.
+The proof of Theorem~\ref{thm:eight} uses neither estimate.
+For large bases it instead uses normalized cofactors of
+\(8\times7\) integer matrices to obtain a divisibility obstruction.
+
+\paragraph{Other subset products.} Related work asks which subset products lie in \(\mathcal S\)
 without a common multiplier. Dujella and Szalay \cite{DS} construct infinitely many triples
 whose three pair products and triple product lie in \(\mathcal S\). Dujella and Slijepčević
-\cite{DSl} prove effective finiteness when the largest singleton also lies in \(\mathcal S\).
-Their use of small integer forms and a determinant has a parallel here.
-Our obstruction uses normalized minors for sixteen sign patterns.
+\cite{DSl} prove effective finiteness when the largest of the three numbers also lies in \(\mathcal S\).
+Their argument also uses small integer forms and a determinant.
 Dujella, Kazalicki and Petričević \cite{DKP} show that no three distinct positive
 integers have all seven nonempty subset products in \(\mathcal S\). In \eqref{eq:roots}
 the extra factor \(m\) occurs once in every product. Absorbing it
@@ -176,8 +204,9 @@ mathematical rules for the certificates and the final deductions here.
 The accompanying source is part of the proof. It supplies the long
 polynomial comparisons and exact finite calculations cited by name
 below. A complete verification starts from these sources and needs
-no external search results. Auxiliary symbols such as \(H\), \(L\) and \(T\)
-may have different meanings in different sections.
+no external search results. Auxiliary notation is local to each
+argument. Symbols such as \(C,D\) and \(t\) may be reused even
+within a section.
 \section{From the eight squares to two ranges}\label{sec:common}
 
 A comparison of opposite faces gives a lower bound for \(p\). The
@@ -190,7 +219,7 @@ of two distinct rational numbers that approximate one another.
 Suppose that \(m>0\), \(1<p<q<r\) are integers and that
 \eqref{eq:roots} holds in positive integers. Then
 \[
- p>100000,\qquad p>4m^2,\qquad q<17m^2p,\qquad r<100mpq.
+ p>10^5,\qquad p>4m^2,\qquad q<17m^2p,\qquad r<100mpq.
 \]
 Exactly one of the following alternatives holds.
 \begin{enumerate}
@@ -261,7 +290,7 @@ The two identities
 \end{align*}
 now imply
 \begin{equation}\label{com:window}
- (p-1)(x+p-1)<4\sqrt m\,pF<(p-1)(x+p+1).
+ (p-1)(x+p-1)<4p\sqrt m\,F<(p-1)(x+p+1).
 \end{equation}
 For the lower bound use \(2E>(p-1)(x-p+1)/\sqrt x\) in the norm.
 For the upper bound use the monotonicity of \(s+(p-1)/s\) for
@@ -270,13 +299,13 @@ For the upper bound use the monotonicity of \(s+(p-1)/s\) for
 \lean{CubeInterval.from_cube}.
 
 \paragraph{The finite check.}
-If \(p\le P=100000\), Lemma~\ref{com:growth} gives \(2\le a\le37\).
-For each such \(a\), take \(m=a^2-1\) and \(1\le b\le\sqrt{mP+1}\).
-Keep only integral \(p=(b^2-1)/m\) with \(5m<p\le P\).
+If \(p\le P_0=10^5\), Lemma~\ref{com:growth} gives \(2\le a\le37\).
+For each such \(a\), take \(m=a^2-1\) and \(1\le b\le\sqrt{mP_0+1}\).
+Keep only integral \(p=(b^2-1)/m\) with \(5m<p\le P_0\).
 The interval \eqref{com:window} has length less than one in \(F\).
-With \(S=16mp^2\) and \(T_\pm=((p-1)(x+p\pm1))^2\), its sole
-possible integer is \(y=1+\lfloor\sqrt{\lfloor T_-/S\rfloor}\rfloor\).
-For every retained pair, either \(Sy^2\ge T_+\) or
+With \(S_0=16mp^2\) and \(T_\pm=((p-1)(x+p\pm1))^2\), its sole
+possible integer is \(y=1+\lfloor\sqrt{\lfloor T_-/S_0\rfloor}\rfloor\).
+For every retained pair, either \(S_0y^2\ge T_+\) or
 \(py^2-(p-1)^3\) fails the square test. The kernel evaluates twelve
 blocks of three rows in \lean{CubeNatural.Audit.checked}.
 The implications from the cube and the coverage of the ranges are
@@ -300,15 +329,16 @@ These are \lean{CubeNorm.denominator} and \lean{CubeGap.ratioBounds}.
 
 Define \(H=p-4a((p-1)a-F)\) and \(Y=H-1=4aF-(4m+3)(p-1)\).
 Thus \(u\mid Y\). We claim \(p>4m^2\). If \(a\le4\) this follows
-from \(p>100000\). Otherwise \(m\ge24\). The lower end of
+from \(p>10^5\). Otherwise \(m\ge24\). The lower end of
 \eqref{com:window} gives \(H>0\) since \(p>5m\)
 (\lean{CubeHSmall.H_pos}). Suppose \(p\le4m^2\). We use the following
 two polynomial comparisons from \lean{CubeHSmall.capH} and
 \lean{CubeHSmall.upper_three}, assembled in \lean{CubeHSmall.from_cube}.
 For \(i=3,4\), the upper estimate for \(F\) from the second identity
-above with \(pB^2/h^2<x+i\) gives \(H<i-1\). Moreover \(r>4pq\)
-improves \(x+4\) to \(x+3\). Thus \(H\le2\), and \(H=2\) would force
-\(u=1\), hence \(r>4pq\) by \eqref{com:single}, giving \(H<2\).
+above with \(pB^2/h^2<x+i\) gives \(H<i-1\). Taking \(i=4\) gives
+\(H\le2\). If \(r>4pq\), the bound \(x+4\) improves to \(x+3\).
+Now \(H=2\) would give \(Y=1\) and \(u\mid Y\), hence \(u=1\) and \(r>4pq\)
+by \eqref{com:single}. Taking \(i=3\) would then give \(H<2\).
 
 It remains to rule out \(H=1\). In that case put \(C=a^2\).
 Since \(4aF=(4C-1)(p-1)\) and \(\gcd(4C-1,4a)=1\),
@@ -326,7 +356,8 @@ Since \(p\equiv1\pmod a\), we have \(a\mid b^2\) and \(a\mid z\).
 If \(\ell<64C\), then \(z>0\) and \(4(p-1)>(4C-5)\ell\).
 The identity and \((4C-1)^2/(8C-1)^2<1/4\) now give
 \(0<z<16C/(4C-5)<5\), impossible for \(a\ge5\). Hence
-\(8a\le U-V\le(8C-1)(p-1)/U<3\sqrt{p/m}\), again impossible.
+\(8a\le U-V\le(8C-1)(p-1)/U<3\sqrt{p/m}\). This implies
+\(p>64Cm/9>4m^2\), contradicting our assumption.
 The sharper conclusion in \lean{CubeHOne.sharp} is
 \(p\ge 1+16C(4C-5)\).
 
@@ -405,8 +436,9 @@ Now \(8\mid Q\), contradicting \(p/m+Q=16m^2-4\).
 See \lean{CubeHeightPell.pell} and \lean{CubeHeightPell.nonzero}.
 
 \paragraph{The height dichotomy.}
-Suppose \(r\ge100mpq\). We have \(p>40m\) from the two bounds
-already proved. Set \(P=pq,\ S=p+q,\ D=dh-fg\), and
+Suppose \(r\ge100mpq\). The bounds \(p>10^5\) and \(p>4m^2\)
+give \(p>40m\) (use the first for \(m<10\) and the second otherwise).
+Set \(P=pq,\ S=p+q,\ D=dh-fg\), and
 \[
  \lambda=(P-S+1)^2-4PD^2,\qquad j=4D^2-P+2S-6.
 \]
@@ -507,7 +539,9 @@ Subtracting the two quadratic equations for \(I,I'\) gives
 Here \(m=a^2-1\) lies strictly between consecutive squares, so
 \(I'\ne I\) and \(|I'-I|\ge1/(uv)\).
 By \eqref{com:single} and the height bound, \(X_0^2<25mu^2\),
-so \(X_0<mu\). Hence \(|m-I^2|\le mX_0\) and
+so \(I=X_0/u<m\). Since \(u,X_0\ge1\), we have
+\(I^2<mI\le mX_0\) and \(m\le mX_0\). Hence \(|m-I^2|\le mX_0\).
+The difference identity and \eqref{com:single} now give
 \(4mpqX_0/u<2de<uvqmX_0\). We obtain
 \begin{equation}\label{com:gap}
  4p<u^2v,\qquad 4pq<u^2r .
@@ -562,8 +596,12 @@ Now \(p-1<t<2b^2\), so \(V^2<2t\) and \(D_N<3\).
 Also \(m^2Y<p-1\), so \(D_N>-Y\). By \eqref{com:linear},
 \(p-1=m(8m+6)Y+D_N\), whence \(Y>3\).
 Thus \(Y\mid D_N\) forces \(D_N=0\).
-Dividing the definition of \(Y\) by \(Y\) and reducing modulo \(a\)
-gives \(1\equiv m(8m+6)\equiv2\pmod a\), impossible.
+Since \(Y=u=\gcd(p-1,F)\), we have \(F/Y\in\Z\).
+Substituting \((p-1)/Y=m(8m+6)\) in the definition of \(Y\) gives
+\[
+ 1=4a(F/Y)-(4m+3)m(8m+6)\equiv m(8m+6)\equiv 2\pmod a,
+\]
+which is impossible since \(m=a^2-1\) and \(a>1\).
 See \lean{CubeSeven.factors} and \lean{CubeSeven.exclude}.
 
 Substitution of \eqref{com:wide} in \eqref{com:direct} gives
@@ -742,7 +780,7 @@ Substitute the formula for $2ugE_i$ into $4jugV$ and collect terms to get
 Here $|\tau|\le10^9j$, and the absolute values of
 $S$, $S-32m^2j(i-1)$ and $R_0$ are bounded respectively by
 $10^{12}pj$, $10^{13}pj$ and $10^{16}pj$, since
-$3\le m\le100$ and $p\le i,j\le10^6p$.
+$3\le m\le99$ and $p\le i,j\le10^6p$.
 The right side is bounded in absolute value by
 $(10^{49}+10^{34}+4\cdot10^{27}+10^{16})pjg^2$.
 As $pg\le ub$, this gives $|V|\le10^{51}b$. Finally
@@ -769,7 +807,7 @@ Put
  \mathcal R=I^2-K\gamma(\alpha-\beta).
 \]
 This resultant is odd, since $\alpha$ is odd and $\beta,\gamma$ are
-even. The identity
+even. Thus $|\mathcal R|\ge1$. The identity
 \[
  pq^2\mathcal R
    =Ip(\alpha Q-\delta P)+Kq(\beta Q-\alpha P)
@@ -840,7 +878,7 @@ $0<T\le10^{70}$. Direct substitution gives
 The choice $M=4m$ at the two smallest bases increases $H$ enough
 to ensure $4s\le H$ over the whole range. In detail, $4A<3H$ and
 $4s\le H$ hold at
-$s=C_m$ for each of the nine bases, as recorded in
+$s=C_m$ for each of the nine bases, as can be read off from
 Table~\ref{sm:table}. They persist for smaller $s$ by monotonicity.
 These checks and the construction of \eqref{sm:conic} are
 \lean{SCStart.basic} and \lean{SCStart.start}.
@@ -1002,7 +1040,10 @@ different choices of the terms that survive modulo \(m\).
 
 \subsection{The eight polynomials}\label{sec:eightdata}
 
-We retain the labels of the selected forms in the ordered tuple
+The eight forms retain their original labels so that each column
+can be matched to its Lean file. The earlier list included forms
+\(5,6,10,11\), which are unnecessary for the bounds and the
+obstruction below. We use the ordered tuple
 \[
        \mathcal I=(0,1,2,3,4,7,8,9).
 \]
@@ -1505,6 +1546,11 @@ the original column, the final bounds, and \(C_i+J_i<L4^{64}=2^{223}\).
 \begin{table}[htbp]
 \centering
 \small
+\caption{Counts of entries at all leaves, in all right children, and
+at the root. The last three columns give \(1+\lfloor10^6 A/2^{223}\rfloor\)
+for each cost \(A\). Applying this rule to the exact sum can give one less than
+adding the displayed components. Lean checks the exact sum.}
+\label{lg:table}
 \begin{tabular}{@{}rrrrrrr@{}}
 \toprule
 \(i\) & Leaves & Expansions & Root & \(C_i\) & \(J_i\) & \(C_i+J_i\)\\
@@ -1519,11 +1565,6 @@ the original column, the final bounds, and \(C_i+J_i<L4^{64}=2^{223}\).
  9 & 1124 & 12662 & 187 & 1147 & 334348 & 335494\\
 \bottomrule
 \end{tabular}
-\caption{Counts of entries at all leaves, in all right children, and
-at the root. The last three columns give \(1+\lfloor10^6 A/2^{223}\rfloor\)
-for each cost \(A\). Applying this rule to the exact sum can give one less than
-adding the displayed components. Lean checks the exact sum.}
-\label{lg:table}
 \end{table}
 
 \begin{proof}[Proof of Proposition~\ref{prop:large}]
@@ -1611,18 +1652,26 @@ assumes the output of a separate numerical program. In particular
 the bound \(p>10^5\) is established inside the proof. No hypothesis
 about a search up to a larger cutoff occurs in the final theorem.
 
-From the \lean{lean} directory, the command
-\texttt{python3 -B verify.py --jobs 3} checks the file digests,
-computes the import closure of \lean{TsangYip}, then builds all
-\(275\) source modules in a new temporary directory with warnings
-treated as errors. The worker count may be changed. The driver checks
-the axiom reports of the principal declarations against
-\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
-The proof terms include the finite data. The tables, Python checks and logs
-aid review. No Lean module imports them.
+Run \texttt{python3 -B verify.py --jobs 3} from \lean{lean/}.
+The driver checks file digests, computes the import closure of
+\lean{TsangYip} and builds all \(275\) modules in a fresh directory
+with warnings treated as errors. It checks the axiom reports of the
+principal declarations against \lean{propext}, \mbox{\lean{Classical.choice}}
+and \lean{Quot.sound}.
+The proof terms contain all finite data.
+
+\paragraph{Code availability.}
+\href{https://github.com/drhyeyoon-svg/hilbert-cubes-shifted-squares/releases/tag/v1.1.0}{GitHub release \texttt{v1.1.0}} includes the Lean sources,
+\lean{lean/Polynomials.tsv}, verification scripts, the source index
+and \lean{REPRODUCE.md}. The repository is available at\par
+\noindent\url{https://github.com/drhyeyoon-svg/hilbert-cubes-shifted-squares}.\par
+\noindent Zenodo archives all versions under
+\href{https://doi.org/10.5281/zenodo.25793071}{doi:10.5281/zenodo.25793071}.
+Select version 1.1.0 for this text and its source index.
 
 \paragraph{Scope of review.}
-A successful build verifies the formal statements. The identification
+A successful build verifies the formal statements. The two determinant
+comparisons in Section~1.1 are outside the formal proof. The identification
 of the informal question with those statements, the exposition of
 the reductions, and the comparisons with other work require mathematical
 review. The supplemental trace follows the proof bodies of
@@ -1633,8 +1682,8 @@ to all eight bounds and all sixteen minor certificates. The auxiliary Bézout mu
 ChatGPT (OpenAI) was used to develop the mathematical arguments,
 generate Lean proofs and verification scripts, compute certificates,
 draft the manuscript and assist with the literature review.
-Claude (Anthropic) was used to check the Lean build and review the manuscript.
-This preprint has not been peer reviewed. We make no claim of priority.
+Claude (Anthropic) assisted with verification of the Lean formalization
+and review of the manuscript. This preprint has not been peer reviewed.
 
 \begingroup
 \small
@@ -1642,11 +1691,10 @@ This preprint has not been peer reviewed. We make no claim of priority.
 \setlength{\itemsep}{1pt}
 \setlength{\parskip}{0pt}
 \raggedright
-\bibitem{FA}
-F.~Alderliefste, \emph{Alpöge's four-term theorem shows that
-\(x^r+y^r=z^r+w^r\) has only trivial positive solutions \ldots},
-\href{https://hexagonmath.org/2612.00882v1}{Hexagon 2612.00882v1}
-(9 December 2026), withdrawn by the submitter.
+\bibitem{BEU}
+A.~Bremner, C.~Elsholtz and M.~Ulas,
+\emph{There are infinitely many Hilbert cubes of dimension 3 in the set of squares},
+\href{https://arxiv.org/abs/2604.05459v2}{arXiv:2604.05459v2} (2026).
 
 \bibitem{DKP}
 A.~Dujella, M.~Kazalicki and V.~Petričević,
@@ -1669,7 +1717,12 @@ preprint (2025), \href{https://arxiv.org/abs/2506.14013}{arXiv:2506.14013}.
 T.~B.~Hughes, \emph{No \(K_{16,16}\) in Diophantine graphs},
 \href{https://mathdiscoveries.org/results/no-k-16-16-in-diophantine-graphs}{Math Discoveries},
 \href{https://mathdiscoveries.org/static/papers/no-k-16-16-in-diophantine-graphs/2026-12-30-v2/no-k-16-16-in-diophantine-graphs-2026-12-30-v2-paper.pdf}{preprint v2}
-(30 December 2026), unrefereed.
+(28 December 2026, revised 30 December 2026), unrefereed.
+
+\bibitem{Jang}
+H.~Jang, \emph{Integers whose complementary divisors always sum to a square},
+OEIS A235334, v0.3.0 (2026),
+\href{https://doi.org/10.5281/zenodo.25747334}{doi:10.5281/zenodo.25747334}.
 
 \bibitem{TY}
 K.~M.~Tsang and C.~H.~Yip,

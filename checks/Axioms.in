@@ -1,0 +1,32 @@
+import Lean
+import TsangYip
+open Lean
+set_option maxHeartbeats 0
+run_cmd do
+  let env ← getEnv
+  let names : List String := [--MODULES--]
+  let mut modules := 0
+  let mut theorems := 0
+  let mut declarations := 0
+  let mut axes : NameSet := {}
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if names.contains mod.toString then
+      modules := modules + 1
+      let mut nt := 0
+      for ci in data.constants do
+        declarations := declarations + 1
+        match ci with
+        | .axiomInfo _ => throwError "local axiom {ci.name}"
+        | .thmInfo _ => nt := nt + 1
+        | _ => pure ()
+        for ax in (← collectAxioms ci.name) do
+          axes := axes.insert ax
+          unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+            throwError "unexpected axiom {ax} in {ci.name}"
+      theorems := theorems + nt
+      IO.println s!"MODULE {mod} DECLARATIONS {data.constants.size} THEOREMS {nt}"
+  unless modules = names.length do
+    throwError "expected {names.length} modules, got {modules}"
+  IO.println s!"TOTAL {modules} DECLARATIONS {declarations} THEOREMS {theorems}"
+  IO.println s!"AXIOMS {axes.toArray.qsort Name.lt}"
+

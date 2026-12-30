@@ -1,0 +1,1762 @@
+% XeLaTeX, two or three passes. Bibliography included.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=26mm,left=26mm,right=26mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{DejaVu Sans Mono}[Scale=0.83]
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163D47}
+\definecolor{link}{HTML}{006764}
+\usepackage[unicode,colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link,
+    pdftitle={The exact dimension of multiplicative Hilbert cubes in the shifted squares},
+    pdfauthor={Hyeyoon Jang},bookmarksnumbered=true]{hyperref}
+\urlstyle{tt}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\lean}[1]{\begingroup\color{ink}\nolinkurl{#1}\endgroup}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Multiplicative Hilbert cubes in the shifted squares}
+\fancyhead[R]{\small\color{ink}Eight-polynomial proof}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=6000
+\clubpenalty=6000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{ink} UNREFEREED PREPRINT \enspace / \enspace 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{ink} The exact dimension of multiplicative\\[3pt]
+Hilbert cubes in the shifted squares\par}
+\vspace{9pt}
+{\large Hyeyoon Jang}
+\end{center}
+\begin{abstract}
+A multiplicative Hilbert cube contained in
+\(\{x^2-1:x\in\mathbb Z_{>0}\}\) has at most two distinct generators greater than one. This is
+sharp. Tsang and Yip allow the generator \(1\), so the maximum
+dimension in their Question~1.6 for \(k=2,\ n=1\) is three, and
+every three-dimensional presentation has \(1\) as a generator. The main assertion is that for
+positive integers \(m\) and \(1<p<q<r\), the eight numbers
+\(mp^iq^jr^\ell+1\), \(i,j,\ell\in\{0,1\}\), cannot all be squares.
+We derive inequalities for the ratios of the generators. For \(m\ge100\)
+these force eight auxiliary integers to vanish. We reduce their residues
+to sixteen integer matrices and use the gcds of their minors to rule out
+simultaneous vanishing. For the
+nine smaller possible bases, a height bound and a continued fraction
+descent give finite certificates. The accompanying Lean~4 proofs include
+the arithmetic checks in both ranges.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+We write \(\N_{>0}\) for the positive integers, denoted by \(\mathbb N\) in \cite[\S1]{TY}. Put
+\(\mathcal S=\{x^2-1:x\in\N_{>0}\}\).
+For a positive integer \(m\) and pairwise distinct positive integers
+\(u_1,\ldots,u_d\), let
+\[
+ H^\times(m;u_1,\ldots,u_d)
+   =\left\{m\prod_{i\in I}u_i : I\subseteq\{1,\ldots,d\}\right\}.
+\]
+Following Tsang and Yip \cite[Question~1.6]{TY}, we count the \(d\)
+generators of this presentation. The empty product is \(1\). The base
+need not be distinct from the generators, and two different subsets
+may have the same product. For instance, adjoining \(1\) to a list
+which omits it increases the dimension by one and preserves the set
+of vertices.
+
+\begin{theorem}\label{thm:main}
+If \(H^\times(m;u_1,\ldots,u_d)\subseteq\mathcal S\), at most two generators exceed \(1\). Thus
+\[
+             d\le 2+\mathbf{1}_{\{1\in\{u_1,\ldots,u_d\}\}} .
+\]
+Both bounds are sharp. Every presentation with \(d=3\) is obtained
+by adjoining \(1\) to a two-generator example with both generators
+greater than \(1\), up to reordering.
+\end{theorem}
+
+The number-theoretic assertion behind the theorem is the following.
+Letters \(p,q,r\) denote integers without any primality assumption.
+\begin{theorem}\label{thm:eight}
+Let \(m>0\) and \(1<p<q<r\) be integers. There are no positive
+integers \(a,b,c,d,e,f,g,h\) satisfying
+\begin{equation}\label{eq:roots}
+\begin{aligned}
+ a^2&=m+1,   & b^2&=mp+1,  & c^2&=mq+1,  & d^2&=mr+1,\\
+ e^2&=mpq+1, & f^2&=mpr+1, & g^2&=mqr+1, & h^2&=mpqr+1 .
+\end{aligned}
+\end{equation}
+\end{theorem}
+Hereafter \(d\) in an equation involving roots denotes the variable
+with \(d^2=mr+1\). The theorem allows coincidences such as \(r=pq\).
+
+\begin{proof}[Deduction of Theorem~\ref{thm:main} from Theorem~\ref{thm:eight}]
+Choose any three generators greater than one and order them as \(p<q<r\).
+The eight subsets of these three indices give \eqref{eq:roots}, a
+contradiction. At most one generator equals one. Deleting it leaves
+all vertex values unchanged. Finally,
+\[
+ H^\times(3;1,5,8)=H^\times(3;5,8)=\{3,15,24,120\}.
+\]
+Adding one gives \(2^2,4^2,5^2,11^2\), respectively.
+This proves sharpness and the assertion about equality.
+\end{proof}
+\subsection{Relation to earlier results}
+
+Tsang and Yip ask for the largest dimension in \(\{x^k-n:x\in\N_{>0}\}\)
+for each fixed \(k\ge2\) and \(n\ne0\). For \(k=2\) and
+\(2\le u_1<\cdots<u_d\), their Theorem~1.10 gives an upper bound
+depending on \(n\) and \(u_1\). The dependence on \(u_1\) persists
+for \(n=1\). A withdrawn manuscript by Alderliefste
+\cite[Theorem~7.6]{FA} bounds the number of non-torsion generators under a uniform curve point-count
+hypothesis. The exact maximum for \((k,n)=(2,1)\) requires excluding
+three generators greater than one while allowing any positive base.
+
+We can deduce a bound of three generators greater than one from
+Hughes's determinant estimate \cite[p.~3, (2)]{Hughes}. Suppose
+\(1<p<q<r<s\) are generators. Put \(x=mr,\ y=ms,\ z=mrs\).
+Then \(q<x<y<z\), and \(it+1\) is a square for all
+\(i\in\{1,p,q\}\) and \(t\in\{x,y,z\}\). Applying that estimate
+with labels \(1,p,q\) gives
+\[
+       mrs=z>7x^3y/q=7m^4r^3s/q,\qquad q>7m^3r^2,
+\]
+contrary to \(q<r\). With three generators, a split into one and two
+gives only two subset products on the smaller side, including the
+empty product. The same three-row estimate therefore does not apply
+to this split. Our proof is independent of both comparisons.
+
+Related work asks which subset products lie in \(\mathcal S\)
+without a common multiplier. Dujella and Szalay \cite{DS} construct infinitely many triples
+whose three pair products and triple product lie in \(\mathcal S\). Dujella and Slijepčević
+\cite{DSl} prove effective finiteness when the largest singleton also lies in \(\mathcal S\).
+Their use of small integer forms and a determinant has a parallel here.
+Our obstruction uses normalized minors for sixteen sign patterns.
+Dujella, Kazalicki and Petričević \cite{DKP} prove that the seven nonempty subset
+products of three distinct positive integers cannot all lie in \(\mathcal S\). In \eqref{eq:roots}
+the extra factor \(m\) occurs once in every product. Absorbing it
+into each generator would introduce \(m^2\) and \(m^3\) in the pair
+and triple products. The empty subset also forces \(m+1\) to be a square.
+
+\subsection{Proof strategy and computational content}
+Two uses of the same quadratic norm link the two ranges of the proof.
+In \(\Z[X]/(X^2-p)\) write
+\[
+ E+FX=-(e+cX)(f+dX)(h-gX),\qquad
+ L=(4m-1)pb-4mE,\qquad N=\frac{L^2-16m^2}{p}.
+\]
+We will see that \(N\) is integral. The estimates of
+Section~\ref{sec:common} force either a small base or a region in which
+\(p\) is large relative to \(m\) and \(q/p\), \(r/(pq)\) and \(pq/r\) are
+controlled. In Section~\ref{sec:small}, the integer \(16m^3-N\)
+indexes a finite family of binary quadratic equations for the small
+bases. In Sections~\ref{sec:forms} and~\ref{sec:large}, we use a
+different consequence of integrality. Cancellation in the expansions
+of the roots makes eight integer linear combinations of monomials
+smaller than one in absolute value. The coefficients are chosen so that
+retaining only terms of explicit \(m\)-degree zero yields a contradiction.
+
+This is a computer-assisted proof. We give the reductions, the
+mathematical rules for the certificates and the final deductions here.
+The accompanying source is part of the proof. It supplies the long
+polynomial comparisons and exact finite calculations cited by name
+below. A complete verification starts from these sources and needs
+no external search results.
+\section{From the eight squares to two ranges}\label{sec:common}
+
+A comparison of opposite faces gives a lower bound for \(p\). The
+next step is to control \(q/p\) and \(r/(pq)\). For this we use
+integrality twice. A norm restricts one coefficient to an interval
+of length less than one. The same coefficient controls the denominators
+of two distinct rational numbers that approximate one another.
+
+\begin{proposition}\label{prop:reduction}
+Suppose that \(m>0\), \(1<p<q<r\) are integers and that
+\eqref{eq:roots} holds in positive integers. Then
+\[
+ p>100000,\qquad p>4m^2,\qquad q<17m^2p,\qquad r<100mpq.
+\]
+Exactly one of the following alternatives holds.
+\begin{enumerate}
+\item \(m\in\{3,8,15,24,35,48,63,80,99\}\).
+\item \(m\ge100\), \(p>56m^4\), and
+\[
+ pq<17m^4r,\qquad 4pq(64m^4)^2<(640m^4+p)^2r.
+\]
+\end{enumerate}
+\end{proposition}
+
+The references below identify the formal proofs of the longer
+inequalities. They give the namespace and source name, including for
+private lemmas. All are in \lean{StageOne.lean} until the concluding
+step, which uses \lean{Cube3Range.lean}.
+
+\subsection{Face comparison and a short interval}
+
+Set \(A=ef+pcd\), \(B=ed+cf\). Write
+\(-(e+cX)(f+dX)(h-gX)=E+FX\) modulo \(X^2-p\). Then
+\[
+ E=pgB-hA,\qquad F=gA-hB,\qquad E^2-pF^2=-(p-1)^3 .
+\]
+Indeed, each of the three factors in the definition of \(E+FX\) has
+norm \(1-p\). This is a polynomial identity even when \(p\) is a square.
+
+\begin{lemma}\label{com:growth}
+We have \(5m<p\) and \((4m)^4<p^3\).
+\end{lemma}
+\begin{proof}
+Put \(s=pac-be,\ t=ae-bc,\ D=ae+bc\), and use primes for the
+corresponding expressions with \((a,b,c,e)\) replaced by \((d,f,g,h)\).
+All three quantities are positive, as one sees by comparing squares.
+Then
+\[
+ tD=m(p-1)(q-1),\qquad s^2=(p-1)^2+pt^2 .
+\]
+The primed identities have base \(mr\). Each primed root is less than
+\(\sqrt r\) times its unprimed counterpart, so \(D'<rD\).
+Applying the arithmetic--geometric mean inequality to each product
+after division by \(\sqrt{pq}\) gives
+\[
+ 2m\sqrt{pq}<D\le 2m\sqrt{pq}+\frac{(p+1)(q+1)}{2\sqrt{pq}} .
+\]
+Thus \(1<t'/t=rD/D'<1+(p+1)(q+1)/(4mpq)\). Also
+\(4pqt^2<(p-1)^2(q-1)^2\), whence \(\sqrt p(q+1)t<(q-1)s\).
+For \(K=paF-bE-(p-1)^2=ss'-ptt'-(p-1)^2\),
+\[
+ K\bigl(ss'+ptt'+(p-1)^2\bigr)=p(p-1)^2(t'-t)^2.
+\]
+The second factor exceeds \(2s^2\). Inserting the two bounds above
+and using \((p^2-1)(q-1)<p^2q\) gives \(0<K<p^2/(32m^2)\).
+The identity \(p(bF-aE)^2=K(K+2(p-1)^2)\) gives \(p\mid K(K+2)\).
+Now \(K\ge1\) implies \(p>5m\), and
+\(p\le K(K+2)\le3K^2\) implies the second assertion.
+See \lean{CubeKBounds.all_bounds} and \lean{CubeK.lower}.
+\end{proof}
+
+Write \(x=4mp\). Both \(ed\) and \(cf\) exceed \(\sqrt{mp}\,g\)
+by squaring. Since \(q,r\ge p+1\), the estimate
+\(B^2\le2(e^2d^2+c^2f^2)\) gives
+\(x<B^2/g^2<pB^2/h^2<x+4\).
+We have \(F>0\) since \(A^2-pB^2=(p-1)^2\) and \(pg^2-h^2=p-1\).
+The two identities
+\begin{align*}
+ 2BgE&=(p-1)(B^2-(p-1)g^2)+F^2,\\
+ 2pBhF&=(p-1)(pB^2+(p-1)h^2)-E^2
+\end{align*}
+now imply
+\begin{equation}\label{com:window}
+ (p-1)(x+p-1)<4\sqrt m\,pF<(p-1)(x+p+1).
+\end{equation}
+For the lower bound use \(2E>(p-1)(x-p+1)/\sqrt x\) in the norm.
+For the upper bound use the increase of \(s+(p-1)/s\) for
+\(s>\sqrt{p-1}\) at \(s=\sqrt p B/h<\sqrt{x+4}\), followed by
+\(x(x+p+3)^2<(x+4)(x+p+1)^2\). The squared version is
+\lean{CubeInterval.from_cube}.
+
+\paragraph{The finite check.}
+If \(p\le P=100000\), Lemma~\ref{com:growth} gives \(2\le a\le37\).
+For each such \(a\), take \(m=a^2-1\) and \(1\le b\le\sqrt{mP+1}\).
+Keep only integral \(p=(b^2-1)/m\) with \(5m<p\le P\).
+The interval \eqref{com:window} has length less than one in \(F\).
+With \(S=16mp^2\) and \(T_\pm=((p-1)(x+p\pm1))^2\), its sole
+possible integer is \(y=1+\lfloor\sqrt{\lfloor T_-/S\rfloor}\rfloor\).
+For every retained pair, either \(Sy^2\ge T_+\) or
+\(py^2-(p-1)^3\) fails the square test. The kernel evaluates twelve
+blocks of three rows in \lean{CubeNatural.Audit.checked}.
+The implications from the cube and the coverage of the ranges are
+proved in \lean{CubeNatural.Audit.test_sound},
+\lean{CubeNatural.Audit.reduce} and \lean{CubeNatural.least_gt_100000}.
+This check places no cutoff on \(q\) or \(r\).
+
+\subsection{An integer measuring the position of the norm coefficient}
+
+Put \(u=\gcd(p-1,F)\), \(I=(cf-de)/(p-1)\). Then \(X_0=uI\)
+is a positive integer, since
+\[
+ (cf-de)F=(p-1)\bigl(g(df-ce)-mh(r-q)\bigr),\qquad
+ I(2de+(p-1)I)=m(r-q).
+\]
+In particular \(2de\,I<mr\) and \((de)^2>m^2pqr\), so
+\begin{equation}\label{com:single}
+ 4pqX_0^2<u^2r,\qquad 2mpqX_0<de\,u .
+\end{equation}
+These are \lean{CubeNorm.denominator} and \lean{CubeGap.ratioBounds}.
+
+Define \(H=p-4a((p-1)a-F)\) and \(Y=H-1=4aF-(4m+3)(p-1)\).
+Thus \(u\mid Y\). We claim \(p>4m^2\). If \(a\le4\) this follows
+from \(p>100000\). Otherwise \(m\ge24\). The lower end of
+\eqref{com:window} gives \(H>0\) since \(p>5m\)
+(\lean{CubeHSmall.H_pos}). Suppose \(p\le4m^2\). We use the following
+two polynomial comparisons from \lean{CubeHSmall.capH} and
+\lean{CubeHSmall.upper_three}, assembled in \lean{CubeHSmall.from_cube}.
+For \(i=3,4\), the upper estimate for \(F\) from the second identity
+above with \(pB^2/h^2<x+i\) gives \(H<i-1\). Moreover \(r>4pq\)
+improves \(x+4\) to \(x+3\). Thus \(H\le2\), and \(H=2\) would force
+\(u=1\), hence \(r>4pq\) by \eqref{com:single}, giving \(H<2\).
+
+It remains to rule out \(H=1\). In that case put \(C=a^2\).
+Since \(4aF=(4C-1)(p-1)\) and \(\gcd(4C-1,4a)=1\),
+\(t=(p-1)/(4a)\) is integral. Then \(F=(4C-1)t\) and
+\(t^2\mid E^2\) by the norm, so \(t\mid E\).
+Set \(U=(4C-1)b,\ V=a|E/t|\). Then
+\(U^2-V^2=(8C-1)(p-1)\). For \(\ell=(U-V)^2\) and
+\(z=4(p-1)-(4C-5)\ell\), squaring \(2U(U-V)=(8C-1)(p-1)+\ell\)
+gives
+\[
+ z\bigl((4C+3)\ell+4(8C-1)^2(p-1)\bigr)
+   =(4C-1)^2\ell(64C-\ell).
+\]
+Since \(p\equiv1\pmod a\), we have \(a\mid b^2\) and \(a\mid z\).
+If \(\ell<64C\), then \(z>0\) and \(4(p-1)>(4C-5)\ell\).
+The identity and \((4C-1)^2/(8C-1)^2<1/4\) now give
+\(0<z<16C/(4C-5)<5\), impossible for \(a\ge5\). Hence
+\(8a\le U-V\le(8C-1)(p-1)/U<3\sqrt{p/m}\), again impossible.
+The sharper conclusion in \lean{CubeHOne.sharp} is
+\(p\ge 1+16C(4C-5)\).
+
+\subsection{A second integer and the height of the last generator}
+
+The leading term of \(4mE\) cancels against \((4m-1)pb\).
+To exploit the cancellation, take \(L=(4m-1)pb-4mE\),
+\(N=(L^2-16m^2)/p\). Put
+\(N_*=16m^3-8m^2-7m+1\) and set
+\[
+ w=b(4mb-L),\qquad D_N=N-N_*,\qquad
+ Z=(8m+6)H+8-16m^2+(N-p)/m .
+\]
+Expanding \(L^2\) and using the norm gives \(N=p+mQ\), where
+\[
+ Q=16m(F^2-p^2+3p-3)-8(4m-1)bE+(16m-8)p+(4m-1)^2p^2.
+\]
+Thus both divisions are exact. The norm identity gives \(u^2\mid E^2\),
+so \(u\mid E\). Reduction gives
+\(u\mid D_N\) and \(u\mid Z-7\) (\lean{CubeCongruence.congruences}).
+The three identities \lean{CubeZDirect.direct}, \lean{CubeZDirect.linear}
+and \lean{CubeZDirect.balance} are
+\begin{align}
+ pm^2((p-1)Z+Y^2)
+ &=w^2+((6m-2)p-8m)w \notag\\
+ &\quad +p(m^2+8m-(6m-1)p), \label{com:direct}\\
+ m(8m+6)Y&=p-1-D_N+m(Z-7),\label{com:linear}\\
+ pD_N&=p(8m^2+7m-1)-8mw+(4mb-L)^2.\label{com:balance}
+\end{align}
+
+For separated generators put \(\xi=p/q+p/r\),
+\(C=16m^2-2-(4m+1)\xi\). When \(q>2p\) and \(\xi<1\), we use
+\begin{equation}\label{com:near}
+ Cp-8m<4mpL/b<Cp+4m,\qquad |16mN-C^2|<400m^3/p.
+\end{equation}
+To see how these bounds arise, use
+\(B^2=2(e^2d^2+c^2f^2)-(cf-de)^2\) and \eqref{com:single}.
+The resulting comparison in \lean{CubeNE.bBounds} is
+\[
+ 4mp+2\xi<B^2/g^2<pB^2/h^2<4mp+2(1+1/p)\xi .
+\]
+The two identities preceding \eqref{com:window} and the norm bracket
+\(2E/(p-1)\) by the values of \(s-(p-1)/s\) at the square roots
+of the two outer endpoints (\lean{CubeNE.bounds}).
+The sign checks after squaring and clearing denominators use
+\lean{CubeNSPoly.approach} and \lean{CubeNSPoly.envelope} with
+positive variables \(p(q+r),qr-p(q+r),m-2,p-30\).
+The full implication is \lean{CubeNBounds.from_cube}.
+
+If \(m\ge100\) and \(q>8mp\), then \(\xi<1/(4m)\) and
+\eqref{com:near} gives \(0<w<9p/10\) (\lean{CubeNBounds.small_x}).
+Substituting the endpoints in \eqref{com:direct} gives
+\(-6p/m<(p-1)Z+Y^2<0\) (\lean{CubeZDirect.force}). Hence \(Z<0\)
+and \(Y^2>9p/10\). By \eqref{com:balance}, \(D_N>0\), so
+\eqref{com:linear} gives \(0\le Y<p/(8m^2)\). This proves
+the implication in \lean{CubeZDirect.large},
+\begin{equation}\label{com:jump}
+ m\ge100,\quad q>8mp\quad\Longrightarrow\quad p>56m^4 .
+\end{equation}
+
+\paragraph{Why the central value is impossible.}
+Let \(n=16m^3-4m-N\). If \(n=0\), then \(L\) is even and
+\[
+ (L/2)^2-\bigl((2m)^2-1\bigr)b^2=1.
+\]
+For \(x^2-(A^2-1)y^2=1\) with \(A>1,\ x>0,\ y\ge0\), either
+\(2A\mid y\) or \(2A\mid Ay-x\). Indeed, for \(y>0\) replace
+\((x,y)\) by \((Ax-(A^2-1)y,Ay-x)\). The first coordinate stays
+positive, the second decreases to zero, and two successive steps
+replace \(y\) by \(-y\) modulo \(2A\).
+For \(A=2m,\ x=|L|/2,\ y=b\), the first alternative contradicts
+\(b^2\equiv1\pmod m\). The second gives \(16m^2\mid (2mb)^2-x^2=mp\).
+Now \(8\mid Q\), contradicting \(p/m+Q=16m^2-4\).
+See \lean{CubeHeightPell.pell} and \lean{CubeHeightPell.nonzero}.
+
+\paragraph{The height dichotomy.}
+Suppose \(r\ge100mpq\). We have \(p>40m\) from the two bounds
+already proved. Set \(P=pq,\ S=p+q,\ D=dh-fg\), and
+\[
+ \lambda=(P-S+1)^2-4PD^2,\qquad j=4D^2-P+2S-6.
+\]
+The opposite face gives \(D(dh+fg)=mr(P-S+1)\) and
+\(4P(mr)^2<(dh+fg)^2<4Pmr(mr+1)\) by squaring.
+Thus \(0<\lambda<P^2/(mr)\le P/(100m^2)\). Using
+\(\lambda=(S-1)^2-(j+4)P\) gives \(0\le j,\ jp<q<(j+3)p\)
+(\lean{CubeHeight.j_bounds}). Define
+\begin{align*}
+ \alpha&=8m^2(P-S+1)+4m(S-4)-(4m+1)j,\\
+ \beta&=8mS(2m+1)-j(4m+1)^2-4m(20m+9).
+\end{align*}
+The point of these coefficients is the exact factorization
+\[
+ (\alpha-16mbcD)(\alpha+16mbcD)
+  =16m^2(2m+1)^2\lambda-(j-4m)\beta .
+\]
+Here \(\alpha>6m^2P,\ 0<\beta<20m^2S\) since \(P>20mS\) and
+\(100j<S\). The right side is less than \(6m^2P\), so the first
+factor is nonpositive. If negative, then \(6m^2P<j\beta\),
+giving \(p^2<8q\). If zero, reduction modulo \(4m\) gives \(j=4mk\)
+with \(k>1\) by positivity. Divide the identity by \(16m^2\) and
+use \(\beta/(4m)\equiv1-k\pmod{2m+1}\). We have proved
+\begin{equation}\label{com:alt}
+ p^2<8q\quad\text{or}\quad
+ \begin{cases}
+ 4mkp<q<(4mk+3)p,\quad k\in\Z,\quad k>1,\\
+ 2m+1\mid(k-1)^2 .
+ \end{cases}
+\end{equation}
+The size comparisons and factorization are in
+\lean{CubeHeight.dichotomy} and \lean{CubeHeight.identity}.
+
+\paragraph{Closing the height bounds.}
+Write \(T=8m^2+2m\) and \(R=4mn+1-4mT\xi\).
+Expanding \eqref{com:near} gives
+\[
+ \left|4R+4(4m+1)\xi+(4m+1)^2\xi^2\right|<400m^3/p .
+\]
+If \(m\ge100,\ p>2000m^3,\ \xi<1/(60m)\), this implies
+\(|R|<1/8\), so \(n\ne0\) gives \(n\ge1\) and \(1<T\xi\).
+In particular \(p>2000m^3\) suffices for \(q<17m^2p\) when
+\(m\ge100\), since otherwise \(\xi<2/(17m^2)\), a contradiction
+(\lean{CubeNW.upper_q}).
+
+Under \eqref{com:alt} with \(m\ge100\), we first have \(q>8mp\).
+Thus \eqref{com:jump} gives \(p>2000m^3\), and now \(q>64mp\)
+since the second alternative requires \(k\ge16\).
+With \(r\ge100mpq\) this gives \(\xi<1/(60m)\).
+The bound on \(q\) rules out \(p^2<8q\). In the other case,
+\(k<3m\) and \(1-3\xi<4mk\xi<1+\xi\)
+(\lean{CubeHeightClose.close_to_k}). Hence
+\[
+ |4m(nk-2m)+k-2m|
+  =|kR+T(4mk\xi-1)|<k/8+3T\xi<m .
+\]
+It follows that \(nk=2m\) and \(k>m\), thus \(k=2m\).
+This would give \(2m+1\mid4\). The argument is collected in
+\lean{CubeHeightClose.from_cube}.
+
+For \(m<100\) the nine possibilities follow from \(m=a^2-1\).
+In \eqref{com:alt} the congruence forces \(k\ge2m+2\) except
+for \(m=24,\ k\in\{8,15,22,29,36,43\}\)
+(\lean{CubeHeightSmall.residues}). In particular, the height
+assumption implies \(q>32mp\). Whenever \(q>32mp\) we have
+\(\xi<1/(16m)\). For \(m\ge24\) in this range,
+\lean{CubeNBounds.small_aux} and \lean{CubeHeightSmall.large}
+give \(p>40m^4\). With \(\delta=7\) for \(m=15\), \(\delta=1\)
+for \(m=3\), and \(\delta=2\) otherwise, the certificates
+\lean{CubeHeightSmall.scale} and \lean{CubeHeightSmall.approx}
+give \(p>192m^2,\ -4<R<\delta/2\), and \(R>-1\) if \(m=24\).
+Thus \(n\ge1\) and \(2<17m^2\xi\) by \lean{CubeHeightSmall.n_positive},
+yielding \(q<17m^2p\)
+(which also holds when \(q\le32mp\)). Under the height assumption
+only the \(k\)-alternative remains. As in the large-base case,
+\(4mkp/r<q/r\le1/(100mp)<p/q\), using \(p>40m\) and \(q<17m^2p\).
+Hence \((4mk-1)\xi<1<(4mk+3)\xi\). The bounds on \(R\) require
+\[
+ (2(4mn+1)-\delta)(4mk-1)<8mT,
+ \qquad 4mT<(4mn+2)(4mk+3)\ \text{if }m=24 .
+\]
+The first fails for \(n\ge1,\ k\ge2m+2\). For each exceptional
+\(k\) the two inequalities admit no integer \(n\).
+See \lean{CubeHeightSmall.close_to_k},
+\lean{CubeHeightSmall.contradiction} and \lean{CubeHeightSmall.bounds}.
+We have now proved \(r<100mpq\) in both ranges.
+
+\subsection{The rational gap and the fourth power of the base}
+
+Take \(m\ge100\). Interchange \(p,q\) and \(b,c\) and \(f,g\) in
+the definitions of \(I,u,Y\), calling the results \(I',v,Y'\).
+Subtracting the two quadratic equations for \(I,I'\) gives
+\[
+ (I'-I)(2de+(q-1)(I'+I))=(q-p)(m-I^2).
+\]
+Here \(m=a^2-1\) lies strictly between consecutive squares, so
+\(I'\ne I\) and \(|I'-I|\ge1/(uv)\).
+By \eqref{com:single} and the height bound, \(X_0^2<25mu^2\),
+so \(X_0<mu\). Hence \(|m-I^2|\le mX_0\) and
+\(4mpqX_0/u<2de<uvqmX_0\). We obtain
+\begin{equation}\label{com:gap}
+ 4p<u^2v,\qquad 4pq<u^2r .
+\end{equation}
+This is the use of the height bound in \lean{CubeGap.from_cube}.
+
+We need the following refinement of the interval for \(F\), also
+valid with \(p,q\) interchanged,
+\[
+ 0<u\le Y,\qquad 8m^2qY<(p-1)(q+24m^2).
+\]
+The lower endpoint in \eqref{com:window} requires no ordering
+between the first two generators. Since both exceed \(4m^2\)
+and \(r\) exceeds both, it gives \(H>0\) in either order.
+Thus \(Y\ge0\), with equality only if \(H=1\).
+The case \(H=1\) would give \(p>64m^2\) by \lean{CubeHOne.bound64},
+at which point that endpoint forces \(Y>0\).
+For the upper bound one uses \(qB^2<(4mq+5)h^2\) in the identity
+for \(2pBhF\), then clears the square root as in \eqref{com:window}.
+The comparisons are in \lean{CubeYLower.Y_pos}, \lean{CubeYBound.upper}
+and \lean{CubeBootstrap.data}. In particular \(8m^2Y<p+24m^2\).
+If \(q\le8mp\), then \(mv<p+24m^2\), so
+\(400p<u^2(p+24m^2)\). Starting at \(p>4m^2\) gives successively
+\(u\ge8,\ p>40m^2,\ u\ge16,\ p>100m^2\).
+If \(q>8mp\), use \eqref{com:jump} and \lean{CubeNW.upper_q}.
+Thus \(q<17m^2p,\ p>100m^2\), and either \(u\ge16\) or \(p>56m^4\).
+
+\paragraph{The exceptional residue.}
+We now need a bound for \(w\) that also covers \(q\le2p\).
+Using \(1/q<1/p\) in the upper bound for \(pB^2/h^2\) gives
+the endpoint \(4mp+2(1+1/p)(1+p/r)\), valid for all \(p<q<r\)
+by the same sum of squares estimate. The comparisons in
+\lean{CubeWide.upperE} and \lean{CubeWidePoly.positive} give
+\(8rw<(8m+7)pr+(8m+8)p^2\) in \lean{CubeWide.sharp}. Therefore
+\begin{equation}\label{com:wide}
+ 0<w<(2m+2)p,\qquad 120rw<15(8m+7)pr+124mp^2 .
+\end{equation}
+This is \lean{CubeWide.from_cube}. We show \(Z\ne7\), so that
+\(u\mid Z-7\) bounds \(u\). Set \(V=(4m-1)b-L,\ t=bV=w-mp-1\).
+Suppose \(Z=7\).
+Equations \eqref{com:direct}--\eqref{com:balance} give
+\begin{align*}
+ pm^2Y^2&=(t-p+1)(t+(8m-1)(p-1)),\\
+ pD_N&=(8m-1)(p-1)-2(4m-1)t+V^2,\\
+ (p-1)D_N&=(m+1)V^2-m^2Y^2 .
+\end{align*}
+The second factor on the first line is positive and less than \(10mp\).
+Hence \(mY^2<10(t-p+1)\), while \eqref{com:wide} gives
+\(3r(t-p+1)<4mp^2\). By \eqref{com:gap}, \(Y^2<10u^2/3\).
+As \(u\mid Y\), we have \(u=Y\).
+Now \(p-1<t<2b^2\), so \(V^2<2t\) and \(D_N<3\).
+Also \(m^2Y<p-1\), so \(D_N>-Y\). By \eqref{com:linear},
+\(p-1=m(8m+6)Y+D_N\), whence \(Y>3\).
+Thus \(Y\mid D_N\) forces \(D_N=0\).
+Dividing the definition of \(Y\) by \(Y\) and reducing modulo \(a\)
+gives \(1\equiv m(8m+6)\equiv2\pmod a\), impossible.
+See \lean{CubeSeven.factors} and \lean{CubeSeven.exclude}.
+
+Substitution of \eqref{com:wide} in \eqref{com:direct} gives
+\(-(p-1)<(p-1)Z+Y^2<17(p-1)\). If \(Z>7\), then \(u<10\).
+Otherwise \(u\le7-Z<8+Y^2/(p-1)\). Using \(8m^2Y<p+24m^2\)
+gives in either case
+\begin{equation}\label{com:cap}
+ 64m^4u\le640m^4+p
+\end{equation}
+(\lean{CubeZCap.cap}). This implies \(p>56m^4\) if \(u\ge16\),
+and squaring and applying \eqref{com:gap} gives the last inequality
+in Proposition~\ref{prop:reduction} (\lean{CubeFourth.large}).
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:reduction}]
+It remains to show \(pq<17m^4r\) for \(m\ge100\).
+If \(10u\le81m^2\), this follows from \eqref{com:gap}.
+Otherwise \eqref{com:cap} gives \(p>500m^6\).
+Equations \eqref{com:balance} and \eqref{com:wide} give
+\(10|D_N|<81m^2\) (\lean{CubeUniform.band}). Hence \(D_N=0\).
+The second identity for \(pD_N\) above holds independently of \(Z\),
+so \(t>p-1\), whence \(w>(m+1)p\). By \eqref{com:wide},
+\(r<9mp\) (\lean{CubeUniform.z_limit}).
+
+To exclude this case define the integer
+\[
+ J=(8m-1)(bcd-mh)-2m\sum_{\rm cyc}\bigl(2bef-(2mp+1)h\bigr),
+\]
+where the other two summands use \((q,c,e,g)\) and \((r,d,f,g)\)
+in place of \((p,b,e,f)\).
+We have \(J\equiv-bcd\pmod m\), so \(J\ne0\) since
+\((bcd)^2\equiv1\pmod m\).
+Put \(\Sigma=pq+pr+qr\). The polynomial estimates
+\lean{CubeJ.u_bound} and \lean{CubeJ.v_bound} certify
+\begin{align*}
+ p^2|2h(bcd-mh)-m\Sigma|&\le 2h^2,\\
+ p^2|4h(2bef-(2mp+1)h)-4mp(q+r)+qr|&\le5h^2,
+\end{align*}
+with the same prefactor \(p^2\) in the other two cyclic estimates.
+The main terms cancel in \(2hJ\), giving
+\(p^2|J|\le16mh\) (\lean{CubeJ.estimate}).
+Thus \(p^4\le256m^2(mpqr+1)\), impossible for \(q<r<9mp\)
+and \(p>500m^6\) (\lean{CubeJ.large_r}).
+The integer and natural number statements are linked by
+\lean{CubeNatural.range_int} and \lean{CubeNatural.reduction}.
+\end{proof}
+
+\section{The nine small bases}\label{sec:small}
+
+\begin{proposition}\label{prop:small}
+For each
+\[
+ m\in\{3,8,15,24,35,48,63,80,99\},
+\]
+there are no integers $1<p<q<r$ for which \eqref{eq:roots} holds with positive integral roots.
+\end{proposition}
+
+Suppose throughout this section that such a cube exists. By
+Proposition~\ref{prop:reduction},
+\[
+ 10^5<p,\qquad q<17m^2p\le 10^6p,\qquad r<100mpq.
+\]
+We first bound $p$ by an absolute constant using both orders of
+$p,q$ in the norm identity. This gives the initial
+bound in a continued fraction algorithm. The enumeration itself is
+indexed by the much smaller integer $16m^3-N$.
+
+\subsection{A nonzero linear combination}
+
+Put $\Sigma=pq+pr+qr$ and define
+\begin{align*}
+ U&=bcd-mh, & V_p&=2bef-(2mp+1)h,\\
+ V_q&=2ceg-(2mq+1)h, & V_r&=2dfg-(2mr+1)h.
+\end{align*}
+The combination cancelling the terms proportional to $\Sigma$ is
+\[
+ J=(8m-1)U-2m(V_p+V_q+V_r).
+\]
+Since $J\equiv-bcd\pmod m$ and $(bcd)^2\equiv1\pmod m$, we have
+$J\ne0$. We claim that
+\begin{equation}\label{sm:height}
+ p^2|J|\le305mh,\qquad p^2\le10^{20}r.
+\end{equation}
+
+Here is an elementary estimate to exhibit the cancellation. Suppose
+$\lambda\ge3$, $n\ge1$, $0\le3p\epsilon\le\lambda$ and
+\[
+ X+ (n\lambda+\epsilon)h>0,\qquad
+ X\bigl(X+2(n\lambda+\epsilon)h\bigr)=\lambda D_0+B_0,
+\]
+where $p|D_0|\le5nh^2$ and $p^2|B_0|\le5\lambda h^2$.
+The second factor exceeds $n\lambda h$, so $p|X|\le6h$. Rearranging
+gives $\lambda(2nhX-D_0)=B_0-X(X+2\epsilon h)$, whence
+\[
+ p^2|2nhX-D_0|
+ \le (5\lambda+36+12p\epsilon)h^2/\lambda\le55h^2 .
+\]
+For $U$ take $(n,\lambda,\epsilon)=(1,m,0)$ and for $V_i$, where
+$\{i,j,k\}=\{p,q,r\}$, take $(2,mi,1)$. Squaring the products of
+roots gives the respective pairs
+\[
+ \begin{aligned}
+ (D_0,B_0)&=(m\Sigma,\ m(p+q+r)+1-m^2),\\
+ (D_0,B_0)&=(4mi(j+k)-jk,\ 4mi(j+k)-4(mi)^2+3).
+ \end{aligned}
+\]
+Write $G=pqr$. We have $pij,p^2i\le G$ for any permutation
+$(i,j,k)$, since $p$ is the least generator. In the first row
+$p|D_0|\le3mG$ and $p^2|B_0|\le3mG+(m^2-1)G\le5mh^2$.
+In the second, $p|D_0|\le(8m+1)G\le10h^2$.
+Here $p^2(4mi(j+k)+3)\le11miG$ and $4p^2(mi)^2\le4mi h^2$,
+so their difference has absolute value at most $5mi h^2$.
+The three main terms $4mi(j+k)-jk$ sum to $(8m-1)\Sigma$.
+Thus $2hp^2|J|\le55(11m-1)h^2$, proving the first bound.
+Squaring $p^2\le30500h$ and using $h^2\le10^8p^2r+1$ proves
+the second. These are the estimates of \lean{SmallJ.estimate}
+and \lean{SmallJ.height}.
+
+\subsection{Two quadratic forms and their resultant}
+
+\begin{lemma}\label{sm:pbound}
+We have $p<10^{120}$.
+\end{lemma}
+
+\begin{proof}
+Assume $p\ge10^{120}$. Write $(i,j)$ for either $(p,q)$ or $(q,p)$.
+Within the calculation for $(i,j)$, use $b,c,d,e,f,g,h$ with $i,j$
+in place of $p,q$ in \eqref{eq:roots}. Thus reversing the order
+interchanges $b,c$ and $f,g$. Write $E_i,F_i,L_i,N_i$ for the
+corresponding norm quantities, in particular
+$L_i^2-16m^2=iN_i$ with $N_i\in\Z$. Set
+\[
+ \lambda=16m^2-2,\qquad \mu=4m+1,\qquad
+ \tau=\lambda j-\mu i,\qquad
+ \Phi_{ij}=\tau^2-16mN_i j^2 .
+\]
+The key estimate, \lean{SmallR.bound}, is
+\begin{equation}\label{sm:residue}
+ |\Phi_{ij}|\le10^{64}j .
+\end{equation}
+
+To derive it, put $u=ed+cf$, $\ell=cf-ed$ and $v=ef+icd$.
+Then $v^2-iu^2=(i-1)^2$, $ig^2-h^2=i-1$ and $F_i=gv-hu$.
+Expansion gives
+\begin{align*}
+ \ell u&=m(i-1)(r-j),\\
+ u^2&=4mi g^2+2m(i+1)(j+r)+4-4mi-\ell^2,\\
+ 2ugE_i&=(i-1)\bigl(u^2-(i-1)g^2\bigr)+F_i^2 .
+\end{align*}
+Since $u^2\ge(ed)^2\ge mi g^2$, we get $pg\le ub$ and
+$j\ell^2\le mir$. Put $\Delta=ju^2-(4mij+2i)g^2$. Substitution yields
+\[
+ \Delta=2mj(ij+j+r-2i)+4j-j\ell^2-2i .
+\]
+Now $ij\le10^{12}p^2\le10^{32}r$ by \eqref{sm:height}, and
+$i\le10^6j$. Consequently $|\Delta|\le10^{36}g^2$.
+Dividing $\Delta+(2i-4j)g^2$ by $j$ shows
+$|u^2-4b^2g^2|\le10^7g^2$, hence
+\[
+ p(u-2bg)^2\le10^{16}g^2,\qquad u^2\le1000i g^2 .
+\]
+Also $F_i(gv+hu)=(i-1)(u^2+(i-1)g^2)\le2iu^2$.
+Using $(gv+hu)^2\ge ig^2u^2$ gives $F_i^2\le4000i^2\le10^{16}g^2$.
+The joint bounds are formalized in \lean{SmallB.envelopes}.
+
+To see how these estimates enter, let
+\begin{align*}
+ S&=(16m^2-4m)ij-\tau,\qquad V=4mjL_i-b\tau,\\
+ R_0&=(8m+2)i^2+(32m^2+16m+8)ij+(8-32m^2)j^2 .
+\end{align*}
+Substitute the formula for $2ugE_i$ into $4jugV$ and collect terms to get
+\begin{align*}
+ 4jugV={}&\Delta\bigl(S-32m^2j(i-1)\bigr)
+              -(u-2bg)^2jS\\
+          &{}-32m^2j^2F_i^2+R_0g^2 .
+\end{align*}
+Here $|\tau|\le10^9j$, and the absolute values of
+$S$, $S-32m^2j(i-1)$ and $R_0$ are bounded respectively by
+$10^{12}pj$, $10^{13}pj$ and $10^{16}pj$, since
+$3\le m\le100$ and $p\le i,j\le10^6p$.
+The right side is bounded in absolute value by
+$(10^{49}+10^{34}+4\cdot10^{27}+10^{16})pjg^2$.
+As $pg\le ub$, this gives $|V|\le10^{51}b$. Finally
+\[
+ mi\Phi_{ij}=256m^4j^2-\tau^2-V(V+2b\tau).
+\]
+Using $|V+2b\tau|\le10^{10}bj$, $b^2\le2mi$ and $j\le10^6mi$
+proves \eqref{sm:residue}.
+
+Return to the original order and abbreviate $P=\Phi_{pq}$,
+$Q=\Phi_{qp}$. Then
+\[
+ P=\alpha p^2+\gamma pq+\beta q^2,\qquad
+ Q=\delta p^2+\gamma pq+\alpha q^2,
+\]
+where $\alpha=\mu^2$, $\gamma=-2\lambda\mu$,
+$\beta=\lambda^2-16mN_p$ and $\delta=\lambda^2-16mN_q$.
+The inequalities $|\alpha|\le10^6$, $|\gamma|\le10^9$ and
+\eqref{sm:residue} give $|\beta|\le10^{10}$, $|\delta|\le10^{19}$
+by solving for the last two coefficients and using $1\le q/p\le10^6$.
+Put
+\[
+ I=\alpha^2-\beta\delta,\qquad K=\gamma(\alpha-\delta),\qquad
+ \mathcal R=I^2-K\gamma(\alpha-\beta).
+\]
+This resultant is odd, since $\alpha$ is odd and $\beta,\gamma$ are
+even. The identity
+\[
+ pq^2\mathcal R
+   =Ip(\alpha Q-\delta P)+Kq(\beta Q-\alpha P)
+\]
+holds even if a leading coefficient vanishes. Since $|I|\le10^{30}$
+and $|K|\le10^{29}$, we obtain
+\[
+ pq^2\le10^{114}pq+10^{104}q^2
+       \le(10^{114}+10^{110})pq,
+\]
+contrary to $q\ge10^{120}$. This last elimination is
+\lean{SmallRes.resultant}. The application in both orders is
+\lean{SmallUpper.int_bound}.
+\end{proof}
+
+\subsection{A finite family of integral conics}
+
+Let $z=4mb-L$ and $s=16m^3-N$. The bound
+\lean{CubeWide.sharp} used in the reduction gives
+\[
+ 0<8rbz<(8m+7)pr+(8m+8)p^2,
+ \qquad 0<8bz<(16m+15)p .
+\]
+It follows that $0<z<4mb$, hence $L>0$. We have
+$ps=8mbz-z^2=z(4mb+L)>0$. Using $(2z-5b)^2\ge0$ yields
+\[
+ 8ps\le(8m-5)8bz+50b^2<(128m^2+90m-75)p+50.
+\]
+Since $p>10^5$, integrality gives $8s\le128m^2+90m-75$. Thus
+\begin{equation}\label{sm:cap}
+ 1\le s\le C_m,\qquad
+ C_3=168,\qquad C_m=16m^2+12m-1\quad(m\ne3).
+\end{equation}
+Expanding $L^2$ and using $E^2=pF^2-(p-1)^3$ gives
+\[
+ N=(4m-1)^2p b^2-8m(4m-1)bE+16m^2(F^2-p^2+3p-3).
+\]
+Let $\pi\in\{0,1\}$ be the remainder of $p$ modulo $2$.
+Since $p^2\equiv\pi\pmod4$, we get
+$N\equiv p+mp^2\equiv p+m\pi\pmod{4m}$. For every odd base on our list
+$m\equiv3\pmod4$, so $b^2=mp+1$ gives $p\equiv0,1\pmod4$.
+For these odd bases, $4\mid N$ and $4\mid s$. See \lean{SCNorm.n_bounds},
+\lean{SCNorm.mod4} and \lean{SCNorm.odd}.
+
+Choose
+\[
+ (M,R)=
+ \begin{cases}
+   (4m,N-m\pi),&m=3,8,\\
+   (m,N),&\text{otherwise}.
+ \end{cases}
+\]
+Then $R\equiv p\pmod M$ and $L\equiv-pb\pmod M$.
+At $m=8$ the parity of $p$ is determined by $N$.
+At $m=3$ we include both values of $R$. Define
+\[
+ T=\frac{L+Rb}{M},\quad A=M^2m,\quad B=MmR,\quad
+ D=AN,\quad H=\lfloor\sqrt{4D}\rfloor .
+\]
+The range \eqref{sm:cap} gives $m\le N\le10^8$ and $0\le R\le N$.
+Lemma~\ref{sm:pbound} implies $b\le10^{61}$ and $L\le10^{65}$
+by their square identities. Hence $T$ is an integer with
+$0<T\le10^{70}$. Direct substitution gives
+\begin{equation}\label{sm:conic}
+ AT-Bb=MmL>0,\qquad
+ (AT-Bb)^2-Db^2=As,\qquad A\mid B^2-D .
+\end{equation}
+The choice $M=4m$ at the two smallest bases increases $H$ enough
+to ensure $4s\le H$ over the whole range. In detail, $4A<3H$ and
+$4s\le H$ hold at
+$s=C_m$ for each of the nine bases, as recorded in
+Table~\ref{sm:table}. They persist for smaller $s$ by monotonicity.
+These checks and the construction of \eqref{sm:conic} are
+\lean{SCStart.basic} and \lean{SCStart.start}.
+
+\subsection{Nearest-integer reduction and the terminal test}
+
+Fix $m,N,s,M,R$ and hence $D,H$. The checker maintains a state
+$(a_0,b_0,U_0,c_0,d_0)$, initially $(A,B,10^{70},0,1)$.
+The first three entries are nonnegative integers and the last two
+are signed integers. A possible cube supplies a witness $t,y$,
+initially $T,b$, satisfying
+\begin{equation}\label{sm:wit}
+\begin{aligned}
+ 0<t\le U_0,\qquad y>0,\qquad
+ (c_0t+d_0y)^2&=mp+1,\\
+ v=a_0t-b_0y>0,\qquad v^2-Dy^2&=\pm a_0s.
+\end{aligned}
+\end{equation}
+A state with $a_0=0$ or $U_0=0$ cannot support a witness and is
+discarded immediately. The active states satisfy $0<4a_0<3H$
+and $a_0\mid b_0^2-D$.
+All quantities in the witness are integral. The algorithm can
+compute its successive states without knowing $t,y$ or $p$.
+
+Take the nearest integer to $(b_0+\sqrt D)/a_0$, rounding ties up,
+and set
+\[
+ k=\left\lfloor\frac{H+2b_0+a_0}{2a_0}\right\rfloor,\qquad
+ b_1=a_0k-b_0,\qquad Z=\frac{b_1^2-D}{a_0},\qquad a_1=|Z|.
+\]
+The floor formula is exact because $H=\lfloor2\sqrt D\rfloor$.
+It gives $k\ge1$ and $0<H+1-a_0\le2b_1\le H+a_0$.
+The old divisibility implies $Z\in\Z$ and $a_1\mid b_1^2-D$.
+Moreover
+\begin{align*}
+ 4(b_1^2-D)&\le a_0(2H+a_0)<3a_0H,\\
+ 4(D-b_1^2)&<a_0(2H+2-a_0)\le3a_0H,
+\end{align*}
+using $H\ge4$. Hence $4a_1<3H$.
+
+For a witness, write $w=ky-t$, so $v=b_1y-a_0w$.
+Since $(a_0+s)s<Hs\le H^2/4\le D$, we have $v>s$.
+In fact $-y\le2w\le y$. If $2w\ge y+1$, then $2v+a_0\le Hy$,
+which gives $4(Dy^2-v^2)\ge4a_0v+a_0^2>4a_0s$.
+If $2w\le-y-1$, then $2v\ge(H+1)y+a_0$ and
+$4(v^2-Dy^2)>2a_0(H+1)y+a_0^2>4a_0s$.
+Both violate \eqref{sm:wit}. These bounds are
+\lean{SmallCF.linear_lower}, \lean{SmallCF.residual} and
+\lean{SmallCF.nextA}.
+
+\paragraph{The case $w=0$.}
+Then $t=ky$ and $(b_1^2-D)y^2=\pm a_0s$, so $a_1>0$ and
+$a_1y^2=s$. The only possible values are
+\[
+ y=\left\lfloor\sqrt{s/a_1}\right\rfloor,\qquad
+ b=|c_0k+d_0|y,\qquad p=(b^2-1)/m .
+\]
+The checker requires $a_1\mid s$, $a_1y^2=s$, $m\mid b^2-1$, $p>10^5$
+and $p\equiv N\pmod m$. It then applies the arithmetic test
+\lean{CubeNatural.Audit.test} from the reduction. By
+\lean{CubeNatural.Audit.cubeFailsTest} this test returns false for a cube.
+Thus a genuine terminal witness always prevents certification of
+exclusion, as proved in \lean{SmallCF.terminal}.
+
+\paragraph{The case $w\ne0$.}
+Let $P_1=Zy-b_1w$. Expansion gives
+\[
+ yP_1-wv=\frac{v^2-Dy^2}{a_0}=\pm s,\qquad
+ P_1^2-Dw^2=Z(yP_1-wv).
+\]
+Since $|wv|\ge v>s$, $P_1$ has the sign of $w$.
+In particular $Z=0$ is impossible, since then $P_1=-b_1w$.
+Let $\epsilon$ be the sign of $Z$ and $\eta$ the sign of $w$.
+Use the new state and witness
+\begin{align*}
+ (a_1,b_1,U_1,c_1,d_1)
+   &=\left(a_1,b_1,\left\lfloor\frac{2U_0}{2k-1}\right\rfloor,
+             \epsilon(c_0k+d_0),-c_0\right),\\
+ (t_1,y_1)&=(\eta\epsilon y,\eta w).
+\end{align*}
+Then $y_1>0$ and $a_1t_1-b_1y_1=\eta P_1>0$, forcing $t_1>0$.
+Also $(2k-1)y\le2t\le2U_0$ gives $t_1\le U_1$.
+The recovered linear form is $c_1t_1+d_1y_1=\eta(c_0t+d_0y)$,
+and the new norm is $\pm a_1s$. Thus all witness conditions persist.
+The essential sign argument is \lean{SmallCF.linear_step}.
+
+\paragraph{The stopping rule.}
+Each nontrivial step must certify both the exclusion of the terminal
+candidate and the exclusion returned by the next state. A state with
+$a_0=0$ or $U_0=0$ is excluded immediately. If the iteration budget
+is exhausted with both entries positive, the checker returns false.
+Induction on the budget therefore proves that a state with a cube
+witness always returns false (\lean{SmallCF.walk_sound}).
+This also covers square $D$ and requires no assertion that the bound
+$U_0$ decreases at every step. The actual budget is $260$.
+
+\subsection{Coverage of the finite calculation}
+
+\begin{table}[htbp]
+\centering
+\caption{Conic parameters and certificate sizes.
+Here $H_{\min}=\lfloor\sqrt{4M^2m(16m^3-C_m)}\rfloor$.
+The two parities at $m=3$ account for the extra initial states.}
+\label{sm:table}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & $M$ & $C_m$ & $H_{\min}$ & Values of $s$ & Initial states\\
+\midrule
+3  & 12 & 168     & 675         & 42       & 84\\
+8  & 32 & 1\,119  & 15\,223     & 1\,119   & 1\,119\\
+15 & 15 & 3\,779  & 26\,038     & 944      & 944\\
+24 & 24 & 9\,503  & 108\,190    & 9\,503   & 9\,503\\
+35 & 35 & 20\,019 & 337\,958    & 5\,004   & 5\,004\\
+48 & 48 & 37\,439 & 875\,326    & 37\,439  & 37\,439\\
+63 & 63 & 64\,259 & 1\,984\,246 & 16\,064  & 16\,064\\
+80 & 80 & 103\,359& 4\,070\,078 & 103\,359 & 103\,359\\
+99 & 99 & 158\,003& 7\,722\,790 & 39\,500  & 39\,500\\
+\midrule
+\multicolumn{4}{r}{Total} & 212\,974 & 213\,016\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:small}]
+Set $d_m=4$ for odd $m$ and $d_m=1$ otherwise. The indices
+$0\le i<\lfloor C_m/d_m\rfloor$ give $s=d_m(i+1)$.
+By \lean{SmallCF.input}, our hypothetical cube supplies an admissible
+initial witness for one of the states in Table~\ref{sm:table}.
+By \lean{SmallCF.probe_sound}, the check at that index must return false.
+
+For each base the formal calculation proves that every index returns
+true. The $212$ block files, such as \texttt{CFM3B0.lean}, contain
+$6\,658$ interval proofs in total, each evaluating at most $32$ indices
+by \texttt{decide +kernel}. The rule \lean{SmallCF.cat} combines
+intervals only when the first right endpoint equals the second left
+endpoint. The nine theorems \lean{SmallCF.checked3} through
+\lean{SmallCF.checked99}, one for each listed base, certify the full
+intervals starting at zero. Applying \lean{SmallCF.no_input_of_cert}
+gives the contradiction. The resulting proposition is
+\lean{SmallCF.no_cube}.
+\end{proof}
+\section{The auxiliary integers and their residues}\label{sec:forms}
+
+For the remainder of the argument suppose \eqref{eq:roots} holds and
+that we are in the second alternative of Proposition~\ref{prop:reduction}.
+The full region is
+\begin{equation}\label{eq:region}
+\begin{aligned}
+ &m\ge100,\quad 56m^4<p<q<r,\quad q<17m^2p,\quad r<100mpq,\\
+ &pq<17m^4r,\qquad 4pq(64m^4)^2<(640m^4+p)^2r.
+\end{aligned}
+\end{equation}
+There is no upper bound on \(m\) in this region. Our objective is to
+exploit a discrepancy between the size and the residues of certain
+integers. To make one of them small, we may cancel a monomial against
+many others that involve a factor \(m\). This leaves its value modulo
+\(m\) unchanged. To rule out simultaneous vanishing we retain several
+different choices of the terms that survive modulo \(m\).
+
+\subsection{The eight polynomials}\label{sec:eightdata}
+
+We retain the labels of the selected forms in the ordered tuple
+\[
+       \mathcal I=(0,1,2,3,4,7,8,9).
+\]
+An index \(i\in\mathcal I\) always denotes a label. A storage slot
+is a position \(j=0,\ldots,7\), so the last three slots have labels
+\(7,8,9\). The same convention specifies the row order of the
+matrices below.
+
+Let \(\mathbf y=(m,p,q,r,a,b,c,d,e,f,g,h)\). The supplementary
+table \lean{lean/Polynomials.tsv} specifies eight integer polynomials.
+Each row gives a monomial, its exponent vector
+\(\gamma\in\Z_{\ge0}^{12}\) in this variable order, and the eight
+coefficients \(c_{\gamma i}\) in the order of \(\mathcal I\). Put
+\begin{align*}
+ D_i &=\sum_{\gamma}c_{\gamma i}\mathbf y^\gamma=P_i+mT_i,\\
+ P_i &=\sum_{\gamma_0=0}c_{\gamma i}\mathbf y^\gamma,\qquad
+ T_i =\sum_{\gamma_0>0}c_{\gamma i}\mathbf y^{\gamma-(1,0,\ldots,0)} .
+\end{align*}
+Of the \(1\,144\) rows, \(62\) enter the \(P_i\) and \(1\,082\)
+enter the \(T_i\). Appendix~\ref{app:heads} gives the \(62\) rows in
+full. The first three contribute \(-19192fg+19719dh-5733cefh\)
+to \(P_0\). Each root has exponent zero or one, as higher powers
+can be eliminated by \eqref{eq:roots}.
+
+The choice of support is motivated by the expansion
+\(\sqrt{1+X}=\sqrt{X}(1+X^{-1})^{1/2}\).
+After factoring out a common radical one seeks to cancel the largest
+terms. These are linear conditions on the coefficients. We need
+several solutions of these conditions whose residues have an
+additional property. Namely, for each of sixteen choices of signs,
+the resulting rows must generate the constant polynomial \(1\)
+over the integers. The criterion below explains how to test this
+property by minors. Section~\ref{sec:large} verifies the size estimates
+for the same eight polynomials. We make no claim of minimality.
+
+\subsection{An integer obstruction by minors}\label{sec:minors}
+
+Let \(B\) be an \(8\times7\) integer matrix, with rows \(B_i\).
+Write \(\delta_7(B)\) for the nonnegative gcd of its eight maximal
+minors and \(\delta_6(B)\) for the nonnegative gcd of the \(28\)
+maximal minors of the matrix obtained by deleting the first column.
+
+\begin{lemma}\label{lem:minors}
+If \(\delta_7(B)=\delta_6(B)=\delta>0\), then
+\(\mathbf e_1=(1,0,0,0,0,0,0)\) belongs to the integer row span of
+\(B\). In particular, if \(\mathbf z\) is any integral column with
+first entry \(1\), every common divisor of the entries of \(B\mathbf z\)
+divides \(1\).
+\end{lemma}
+\begin{proof}
+Fix seven rows \(J=(j_1,\ldots,j_7)\) in their original order.
+Let \(\Delta_J\) be their determinant and \(C_{J,t}\) the cofactor of
+entry \((t,1)\) in this square matrix. Expanding first along column
+one, then replacing that column by each other column in turn, gives
+\[
+       \sum_{t=1}^7 C_{J,t}B_{j_t}=\Delta_J\mathbf e_1 .
+\]
+Each \(C_{J,t}\) is a signed six-row minor of the matrix without the
+first column. Hence \(C_{J,t}/\delta\) is an integer, and
+\begin{equation}\label{eq:normal}
+    W_J=\sum_{t=1}^7 (C_{J,t}/\delta)B_{j_t}\in\Z^7,\qquad
+    \delta W_J=\Delta_J\mathbf e_1 .
+\end{equation}
+The integers \(\Delta_J/\delta\) have gcd one. Combining the rows
+\(W_J\) by Bézout's identity proves the first assertion. Multiplication
+by \(\mathbf z\) proves the second.
+\end{proof}
+
+The formal proof uses the divisibility conclusion directly. For the
+matrices below it checks \eqref{eq:normal} coefficient by coefficient.
+If \(n\mid B_i\mathbf z\) for every \(i\), then
+\(\delta n\mid\Delta_J\) for every \(J\), so
+\(\delta n\mid\delta_7(B)=\delta\). Cancellation in the integers
+gives \(n\mid1\). No inverse of \(\delta\) modulo \(n\) is required.
+These implications are \lean{EightMinors.block} and
+\lean{EightMinors.obstruction}. The general row-span lemma explains
+the construction. Only its specified finite instances and the common
+divisor implication are needed in Lean.
+
+\subsection{Reducing the roots to four signs}
+
+\begin{proposition}\label{prop:residue}
+Assume \eqref{eq:roots} and \(m>1\). The eight integers \(P_i\),
+\(i\in\mathcal I\), cannot all be multiples of \(m\).
+In particular at least one \(D_i\) is nonzero.
+\end{proposition}
+
+\begin{proof}
+All eight roots square to \(1\) modulo \(m\). Put
+\[
+ U=abce,\qquad V=abdf,\qquad W=acdg,\qquad X=bcdh.
+\]
+Each of these four quantities has square \(1\) modulo \(m\).
+There is a divisor \(n>1\) of \(m\) modulo which each is congruent to
+a sign. Indeed, start
+with \(n=m\). When \(n\mid(u-1)(u+1)\), replace \(n\) by
+\(\gcd(n,u-1)\) if this is greater than one. Otherwise keep \(n\),
+since \(n\mid u+1\). Repeat for the four values in order. Every
+previously established congruence persists. Write
+\(\sigma=(\sigma_1,\sigma_2,\sigma_3,\sigma_4)\) for these signs.
+This also works for an even modulus, including \(n=2\).
+
+Multiply \(P_i\) by \(bc\). If the root exponents in one monomial
+are \(A,B,C,D,E,F,G,H\) in alphabetical order, the rows in
+Appendix~\ref{app:heads} satisfy
+\[
+ (A,B+1,C+1,D)\equiv
+ (E+F+G,E+F+H,E+G+H,F+G+H)\pmod 2 .
+\]
+This also follows from the evenness in \eqref{lg:origin}.
+Hence the root factor after multiplication is congruent to
+\(U^EV^FW^GX^H\) modulo \(n\). For example, \(bcfg\equiv VW\).
+The other factor is an entry of
+\(\mathbf z=(1,p,q,pq,r,pr,qr)^{\mathsf T}\).
+
+Construct \(B_\sigma\) starting with an \(8\times7\) zero matrix.
+In each of the \(62\) rows of the appendix, multiply the coefficient
+vector by \(\sigma_1^E\sigma_2^F\sigma_3^G\sigma_4^H\) and add it
+as a column to the position indexed by the monomial in \(p,q,r\).
+Then
+\begin{equation}\label{eq:matrix}
+       bc(P_0,P_1,P_2,P_3,P_4,P_7,P_8,P_9)^{\mathsf T}
+                      \equiv B_\sigma\mathbf z\pmod n.
+\end{equation}
+For example the first row at \((+,+,+,+)\) is
+\((267,-199,-456,331,70,16,-4)\).
+
+The finite determinant calculation gives
+\begin{equation}\label{eq:delta}
+ \delta_7(B_\sigma)=\delta_6(B_\sigma)=
+  5^{\,\mathbf{1}_{\{\sigma_1\ne\sigma_2\}}+
+        \mathbf{1}_{\{\sigma_1\ne\sigma_3\}}}.
+\end{equation}
+Here is a recurrence to reproduce the entire calculation.
+For \(I=(i_1,\ldots,i_s)\), \(s\le7\), take the determinant of those
+ordered rows and the last \(s\) columns. With columns numbered from
+one, the recursion starting at \(\Delta(\varnothing)=1\) is
+\[
+ \Delta(I)=\sum_{j=1}^s(-1)^{j+1}(B_\sigma)_{i_j,\,8-s}
+                   \Delta(I\setminus\{i_j\}).
+\]
+Collect the gcd at each of \(s=6,7\). Among the sixteen sign vectors,
+four give the value \(1\), eight give \(5\) and four give \(25\).
+The \(16(28+8)=576\) signed minors are tabulated in
+\lean{checks/Minors.tsv}. The Lean declarations
+\lean{EightMinors.checked0} through \lean{EightMinors.checked15}
+evaluate the gcds and verify all \(128\) identities \eqref{eq:normal}
+by kernel reduction. The lemmas in \lean{CubeObstruction.lean}
+identify the \(128\) row evaluations with the specialized polynomials.
+
+If every \(P_i\) were divisible by \(m\), then \(n\) would divide
+every entry on the right of \eqref{eq:matrix}. Lemma~\ref{lem:minors}
+gives \(n\mid1\), a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:five}
+The division in \eqref{eq:normal} is essential to this argument.
+At \(\sigma=(+,-,-,+)\), \(\delta=25\). For the first seven rows,
+\(\Delta_J=377419401746768848350\). Its residue modulo \(5\)
+is zero. The first entry of the integral combination \(W_J\)
+is \(15096776069870753934\), which is \(4\) modulo \(5\).
+This illustrates how the normalized combination rules out a
+common factor even when the unnormalized determinants vanish
+modulo that factor.
+\end{remark}
+
+There is a second way to check the conclusion numerically using exact
+integers. The script \lean{checks/check_forms.py} computes the minors
+by fraction-free elimination. An extended Euclidean algorithm then
+produces the explicit integer multiplier rows in
+\lean{checks/SignIdentities.tsv}. They satisfy
+\(w_\sigma B_\sigma=\mathbf e_1\) in all sixteen cases.
+The Lean proof does not use these multipliers.
+\section{Simultaneous vanishing of the eight forms}\label{sec:large}
+
+\begin{proposition}\label{prop:large}
+Suppose that \eqref{eq:roots} and \eqref{eq:region} hold in positive
+integers. The eight forms of Section~\ref{sec:forms} then satisfy
+\[
+                 D_i=P_i+mT_i=0 \qquad (i\in\mathcal I).
+\]
+\end{proposition}
+
+The aim is to bound each integer \(D_i\) strictly between \(-1\) and \(1\).
+The terms of \(D_i\) can be very large, even for fixed \(m\).
+The useful cancellations occur when we expand one radical at a time
+and collect equal powers \emph{before} taking absolute values.
+We give the estimates, the rules for checking the finite expansions,
+and the resulting error bounds. The same estimates apply to all eight
+columns of coefficients.
+
+\subsection{A common scale for the monomials}
+
+Write \(x=(m,p,q,r)\) and \(x^\alpha=m^{\alpha_0}p^{\alpha_1}
+q^{\alpha_2}r^{\alpha_3}\). Number the vertices by
+\(\nu=4i+2j+k\), with \(i,j,k\in\{0,1\}\), and put
+\[
+ u_\nu=(1,i,j,k),\qquad X_\nu=x^{u_\nu},\qquad R_\nu=\sqrt{X_\nu+1}.
+\]
+Thus the order of the roots in this section is
+\((a,d,c,g,b,f,e,h)\). Put \(\lambda=(20,5,5,4)\),
+\(B=x^\lambda\) and \(V=mpqr\). For a set \(I\) of vertices define
+\[
+ \lambda_I=\lambda-\sum_{\nu\in I}u_\nu,\qquad
+ F_I=x^{\lambda_I}\Bigl(\prod_{\nu\in I}R_\nu\Bigr)^2
+     =B\prod_{\nu\in I}(1+X_\nu^{-1}).
+\]
+The entries of \(\lambda_I\) are nonnegative since each generator
+occurs in just four vertices. With \(\ell=|I|\) we have
+\(1\le F_I\le B\,2^{2\ell}\), and whenever \(\nu\notin I\),
+\begin{equation}\label{lg:ratio}
+        X_\nu F_{I\cup\{\nu\}}=(X_\nu+1)F_I .
+\end{equation}
+
+At an intermediate step \(\sqrt{F_I}\) need not be integral.
+To work solely with integers in the verification, take
+\[
+ M=(4V)^{100}(2^{17}B+2)^4+1,\qquad
+ S=MV^{64},\qquad t_F=\lfloor\sqrt{FM^2}\rfloor .
+\]
+For \(0\le\alpha_j<64\) the integer weight is
+\begin{equation}\label{lg:weight}
+ W_I(\alpha)=t_{F_I}\,4^{64-\alpha_0}
+              \frac{V^{64}}{x^\alpha}.
+\end{equation}
+Increasing the index by \(u_\nu\) divides the weight exactly by \(4X_\nu\)
+as long as the new index is in range. This identity will implement
+a Taylor expansion by additions of indices.
+
+For an original monomial \(y\,x^\beta\prod_{\nu\in I}R_\nu\),
+the certificate supplies an index \(\alpha\) and a signed integer \(v\)
+satisfying
+\begin{equation}\label{lg:origin}
+             2(\beta+\alpha)=\lambda_I,\qquad v=4^{\alpha_0}y .
+\end{equation}
+These conditions explain the choice of the common exponent vector.
+They make \(F_I\) the square of
+\(x^{\beta+\alpha}\prod_{\nu\in I}R_\nu\). In particular the floor is
+exact at every such entry, and
+\begin{equation}\label{lg:exact}
+ vW_I(\alpha)= S4^{64}\,y\,x^\beta\prod_{\nu\in I}R_\nu .
+\end{equation}
+For instance, the term \(57pqgf\) in \(P_0\) has
+\(I=\{3,5\}\) and \(\lambda_I=(18,4,4,2)\). Its entry is
+\(\alpha=(9,1,1,1)\), \(v=57\cdot4^9\).
+The initialization check in \lean{CertOrigin.lean} proves
+\eqref{lg:exact} for each leaf. The separate check that the leaves
+account for the entire polynomial is described below.
+
+\subsection{Removing one radical}
+
+For \(0\le j\le24\) put
+\[
+ c_j=4^j\binom{1/2}{j},\qquad
+ Q_j(X)=\sum_{b=0}^j c_b(4X)^{j-b}.
+\]
+Here \(c_0=1\) and \(c_j=2(-1)^{j-1}\binom{2j-2}{j-1}/j\) for \(j>0\).
+The initial coefficients are \(1,2,-2,4,-10,28\).
+The following finite comparison ensures that rounding intermediate
+square roots incurs no additional error in the truncation bound.
+
+\begin{lemma}\label{lg:bracket}
+For \(\nu\notin I\), let \(X=X_\nu\), \(F=F_{I\cup\{\nu\}}\),
+\(G=F_I\). Then for every \(0\le j\le24\),
+\[
+            (-1)^j\bigl((4X)^j t_F-Q_j(X)t_G\bigr)>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+First, for \(X\ge1\) we have
+\begin{equation}\label{lg:squares}
+ Q_j(X)>0,\qquad
+ (-1)^j\bigl((X+1)(4X)^{2j}-XQ_j(X)^2\bigr)>0 .
+\end{equation}
+Indeed, the Taylor polynomial of \(\sqrt{1+u}\) through degree \(j\)
+at \(0\), evaluated at \(u=1/X\), equals \(Q_j(X)/(4X)^j\).
+The remainder has strict sign \((-1)^j\) by the derivative of order
+\(j+1\). The polynomial is positive since its terms after the constant
+start positive and alternate with decreasing magnitudes.
+Squaring gives \eqref{lg:squares}.
+
+There is also a short integer check of \eqref{lg:squares}, used in
+\lean{CubeTaylor.brackets}. Form \(Q_0=1\) and
+\(Q_{j+1}=4XQ_j+c_{j+1}\). For both polynomials on the left of
+\eqref{lg:squares} at each of the 25 degrees, the coefficients in
+descending order have nonnegative partial sums and strictly positive
+total. For example at \(j=2\) the two lists are
+\((16,8,-2)\) and \((32,-4,0)\).
+At \(X\ge1\) each Horner step is at least the corresponding partial
+sum, by induction. This proves positivity using the finite coefficient
+lists alone.
+
+By \eqref{lg:ratio} and \eqref{lg:squares}, the two integers
+\((4X)^{2j}F\) and \(Q_j(X)^2G\) differ by at least one, with the
+first larger for even \(j\). Both squared multipliers are at most
+\(C=(4X)^{100}\), since \(|c_b|\le4^b\) and
+\(|Q_j(X)|\le(j+1)(4X)^j\).
+Furthermore
+\[
+ C(F+G+2)^4<M
+\]
+by \(X\le V\) and \(F,G\le 2^{16}B\).
+For either \(N=F\) or \(N=G\), and a positive multiplier \(A\)
+with \(A^2\le C\), we have
+\[
+ 0\le A^2NM^2-(At_N)^2
+    < A^2(2t_N+1)
+    \le C(F+G+2)^4 M < M^2 ,
+\]
+where \(t_N\le NM\). The original gap multiplied by \(M^2\)
+is at least \(M^2\), so the strict order survives both floors.
+Taking positive square roots proves the lemma
+(\lean{CubeRatio.strict}).
+\end{proof}
+
+Let \(1\le k\le24\), and suppose that every coordinate of
+\(\alpha+ku_\nu\) is at most \(63\).
+The two consecutive comparisons at \(j=k-1,k\) place
+\(W_{I\cup\{\nu\}}(\alpha)\) between the sums
+\(\sum_{b=0}^j c_b W_I(\alpha+bu_\nu)\).
+Indeed, the latter sum is \(Q_j(X_\nu) W_I(\alpha+ju_\nu)\)
+by \eqref{lg:weight}. Subtracting the shorter sum yields
+\begin{equation}\label{lg:trunc}
+ \left|W_{I\cup\{\nu\}}(\alpha)
+       -\sum_{b=0}^{k-1}c_b W_I(\alpha+bu_\nu)\right|
+ \le |c_k| W_I(\alpha+ku_\nu).
+\end{equation}
+Thus each expansion needs just one estimate at the first omitted
+index. The retained terms remain signed.
+
+\subsection{Uniform bounds for the omitted terms}
+
+Put \(L=2^{95}\). For an index \(\alpha\) to be bounded we require
+a nonnegative integer \(H\) satisfying
+\begin{equation}\label{lg:mono}
+                 L^2B\le H^2(x^\alpha)^2 .
+\end{equation}
+The decisive point is to retain the dependence of \(pq/r\) on \(p\).
+Write
+\[
+ s=p/m^4,\qquad w=q/p,\qquad z=pq/r .
+\]
+By \eqref{eq:region},
+\begin{equation}\label{lg:region}
+ s>56,\quad 1<w<17m^2,\quad (100m)^{-1}<z<17m^4,\quad
+ z<\left(\frac{640+s}{128}\right)^2 .
+\end{equation}
+
+\begin{lemma}\label{lg:endpoints}
+For \(n,e\ge0\) integers,
+\[
+ p^{-n}z^e\le
+ \max\left\{\frac{1024^e}{(56m^4)^n},
+             \frac{(17m^4)^e}{(400m^6)^n}\right\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For \(s\le3200\), \eqref{lg:region} gives \(z\le1024\).
+For \(s\ge400m^2\) the second bound follows immediately.
+On the intervening interval \(3200\le s\le400m^2\),
+we have \(100(640+s)\le128s\), so
+\[
+             p^{-n}z^e\le m^{-4n}100^{-2e}s^{2e-n}.
+\]
+If \(2e\le n\), evaluate the right side at \(3200\), using
+\((3200/100)^2=1024\) and \(3200\ge56\).
+If \(2e\ge n\), use \(400m^2\), where
+\((400m^2/100)^2=16m^4\le17m^4\).
+\end{proof}
+
+For the explicit test write \(\alpha=(a_0,a_1,a_2,a_3)\), and set
+\[
+ n=2a_1+2a_2+4a_3-18,\quad
+ \rho=9-2a_2-2a_3,\quad \kappa=\max(\rho,0),\quad e=|2a_3-4|.
+\]
+We require \(n\ge0\) wherever the test is used. Direct substitution
+gives
+\[
+ \frac{B}{(x^\alpha)^2}
+       =m^{20-2a_0}p^{-n}w^\rho z^{2a_3-4}.
+\]
+Bound \(w^\rho\) by \((17m^2)^\kappa\). For \(2a_3\le4\) use
+\(p^{-n}z^{-e}\le(100m)^e/(56m^4)^n\).
+Otherwise use Lemma~\ref{lg:endpoints}. The resulting bounds for
+\(p^{-n}z^{2a_3-4}\) have the form
+\((U m^f)^e/(A m^t)^n\), where the parameters are given by
+\[
+\begin{array}{c|l}
+ & (A,t,U,f)\\ \hline
+ 2a_3\le4 & (56,4,100,1)\\
+ 2a_3>4 & (56,4,1024,0)\quad\text{and}\quad (400,6,17,4).
+\end{array}
+\]
+For each required choice verify
+\begin{equation}\label{lg:check}
+ \Delta=2a_0+tn-20-2\kappa-fe\ge0,\qquad
+ L^2\,17^\kappa U^e\le H^2 A^n 100^\Delta .
+\end{equation}
+Since \(m\ge100\), replacing \(100^\Delta\) by \(m^\Delta\)
+proves \eqref{lg:mono}. This is the entire numerical test in
+\lean{CubeMono.check}. Combining it with \(t_{F_I}\le M2^\ell\sqrt B\)
+and \eqref{lg:weight} now gives
+\begin{equation}\label{lg:fee}
+ L W_I(\alpha)\le S\,E_\ell(\alpha,H),\qquad
+ E_\ell(\alpha,H)=H4^{64-a_0}2^\ell .
+\end{equation}
+
+\subsection{The finite calculation}
+
+For each \(i\) a binary tree specifies the order of the preceding
+operations. At depth \(\nu\), the set \(I\subseteq\{0,\ldots,\nu-1\}\)
+records the right turns on the path from the root.
+The left and right children have sets \(I\) and \(I\cup\{\nu\}\),
+respectively. An absent subtree contributes zero.
+Each node stores a list of entries \((\alpha,v,k,H)\), representing
+the integer \(\sum v W_I(\alpha)\). The last two fields supply bounds
+when this list is used as a right child or as the final list.
+
+\paragraph{Leaves.}
+At depth eight recover \(y,\beta\) from \eqref{lg:origin} and check
+the equations, the integral divisibility, and the encoded exponents.
+Collect the monomials from all leaves and compare their signed
+coefficients with the column of \(P_i+mT_i\) after deleting zero
+coefficients. In the original base-\(16\) monomial code, multiplication
+by \(m\) increments the lowest digit. The check in \lean{CertMatch.lean}
+ensures that this digit is at most \(14\) before the increment.
+This verifies the connection to the forms used in the congruences.
+
+\paragraph{Internal nodes.}
+Copy the left list. For each right entry check \(1\le k\le24\)
+and the coordinate limit \(63\) at the first omitted index
+\(\gamma=\alpha+ku_\nu\). Add the entries
+\[
+             (\alpha+bu_\nu,vc_b),\qquad 0\le b<k ,
+\]
+to the copied list. Merge equal indices, add signed coefficients,
+discard zeros, and compare the resulting index-coefficient pairs
+with the stored list at the parent. Check \eqref{lg:check} at
+\(\gamma\) with the supplied \(H\). By \eqref{lg:trunc}
+and \eqref{lg:fee} the cost to record for this right entry is
+\[
+                   |v c_k|\,E_{|I|}(\gamma,H).
+\]
+Here \(I\) belongs to the \emph{parent}. Let \(C_i\) be the sum
+of these costs over the tree.
+
+For example, at the root of column \(0\) the first two left indices
+are \((7,6,1,1)\) and \((8,6,1,1)\), with coefficients \(1,11\)
+in units of \(2^{20}\). The right list starts at the same indices
+with coefficients \(-1,-9\) in these units. Since \(u_0=(1,0,0,0)\),
+the first two merged coefficients are \(1-1=0\) and
+\(11-9-2=0\). The latter cancellation uses the linear term of the
+first expansion. These indices have \(n=0,\ \kappa=5,\ e=2\)
+and \(\Delta=2a_0-32<0\). Thus the uniform estimate cannot be
+applied to them separately. The first surviving index in this list is
+\((18,6,1,1)\), with coefficient \(-2^{21}\) and \(\Delta=4\).
+For the first right entry the cutoff is \(15\), so its omitted index
+is \((22,6,1,1)\). Here \(\Delta=12\) and the stored bound is
+\[
+ H=1+\left\lfloor\sqrt{2^{190}17^5\,100^2/100^{12}}\right\rfloor
+   =4720324893135250703413 .
+\]
+
+\paragraph{Root.}
+At the root, check \eqref{lg:check} on every remaining \(\alpha\)
+and let \(J_i\) be the sum of \(|v|E_0(\alpha,H)\) there.
+If \(Y_i\) is the integer represented by this list, then
+\begin{equation}\label{lg:telescoping}
+ L\,|S4^{64}D_i-Y_i|\le S C_i,\qquad
+ L\,|Y_i|\le S J_i .
+\end{equation}
+The first inequality follows by induction from the leaves. It is
+exact with zero cost at a leaf by \eqref{lg:exact}. At an internal
+node add the two child bounds and the new costs by the triangle
+inequality. Merging equal terms preserves the sum exactly.
+The second inequality is \eqref{lg:fee} summed at the root.
+
+\paragraph{Reproducing the checks.}
+For each label \(i\in\mathcal I\), the file with prefix \lean{SCol}
+and suffix \(i\), for example \lean{SCol7.lean}, stores the lists as
+blocks of \(2^d\) entries, written \lean{readChunk} \(w\) \(d\)
+in the source. Read the \(192\)-bit words from the low end of \(w\).
+From low to high, a word has the four fields
+\[
+ \underbrace{\sum_{j=0}^3 64^j\alpha_j}_{24\ {\rm bits}},
+ \qquad \underbrace{k}_{8\ {\rm bits}},
+ \qquad \underbrace{v+2^{47}}_{48\ {\rm bits}},
+ \qquad \underbrace{H}_{112\ {\rm bits}} .
+\]
+Within a list, concatenate the two operands of each pair in order.
+The coordinate check ensures there are no carries in the base-\(64\)
+additions. The declarations \lean{ok}, \lean{match_terms},
+\lean{finals} and \lean{price} certify respectively the tree operations,
+the original column, the final bounds, and \(C_i+J_i<L4^{64}=2^{223}\).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(i\) & Leaves & Expansions & Root & \(C_i\) & \(J_i\) & \(C_i+J_i\)\\
+\midrule
+ 0 & 1134 & 12677 & 183 & 3721 & 398948 & 402669\\
+ 1 & 1134 & 12697 & 183 & 2626 & 445562 & 448187\\
+ 2 & 1143 & 12786 & 189 & 4042 & 436675 & 440717\\
+ 3 & 1133 & 12693 & 185 & 1849 & 312824 & 314673\\
+ 4 & 1140 & 12757 & 186 & 2077 & 468430 & 470506\\
+ 7 & 1114 & 12524 & 180 & 1951 & 564620 & 566570\\
+ 8 & 1117 & 12611 & 181 &  875 & 471052 & 471927\\
+ 9 & 1124 & 12662 & 187 & 1147 & 334348 & 335494\\
+\bottomrule
+\end{tabular}
+\caption{Counts of entries at all leaves, in all right children, and
+at the root. For each cost \(A\) the last three columns give
+\(1+\lfloor10^6 A/2^{223}\rfloor\), computed from the packed data.
+The formal check compares the exact sum to \(2^{223}\).}
+\label{lg:table}
+\end{table}
+
+\begin{proof}[Proof of Proposition~\ref{prop:large}]
+For each of the eight columns the checks just described succeed.
+The \(9\,039\) nonzero leaf entries give the margins in
+Table~\ref{lg:table}. The largest total cost, at label \(7\), is
+less than \(0.566570\cdot2^{223}\).
+Since \(S>0\), the two estimates in \eqref{lg:telescoping} yield
+\[
+                 |D_i|\le\frac{C_i+J_i}{2^{223}}<1 .
+\]
+The asserted vanishing follows by integrality. In Lean the general
+implication is \lean{Cert.Box.checked}, applied to the eight
+certificates in \lean{CubeAnalytic.lean}.
+\end{proof}
+
+\section{Conclusion and formal verification}\label{sec:verification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eight}]
+Suppose that \eqref{eq:roots} holds. Proposition~\ref{prop:reduction}
+and Proposition~\ref{prop:small} put the parameters in \eqref{eq:region}.
+By Proposition~\ref{prop:large} every \(D_i\) vanishes. Thus
+\(P_i=-mT_i\) for every \(i\), contrary to Proposition~\ref{prop:residue}
+since \(m\ge100\).
+\end{proof}
+
+\subsection{What the formal statements assert}
+
+The supplement uses Lean~4.33.1 with its standard library.
+The most direct statement to inspect is
+\lean{CubeNatural.no_eight_squares} in \lean{CubeThree.lean}.
+It quantifies over twelve natural numbers, assumes the four strict
+inequalities on \(m,p,q,r\) and the eight equalities in
+\eqref{eq:roots}, and concludes \lean{False}. Positive roots follow
+from those equalities. The equivalent formulation in
+\lean{CubeTarget.lean} defines a square by \(n=x\cdot x\) and
+imports only \lean{Std}.
+
+The generators in \lean{TsangYip.Cube} form a list of positive natural
+numbers without repetitions. The sublist relation selects a subset of
+the positions while preserving their order. Every subset occurs,
+and the product is independent of the ordering. In particular the
+empty sublist tests the base. The predicate \lean{TsangYip.InShift}
+requires a positive natural witness \(x\) with \(v=x^2-1\).
+The lemma \lean{TsangYip.inShift_iff} proves its equivalence to
+\(x^2=v+1\) with an existentially quantified natural root. Positivity
+prevents truncated subtraction at zero from changing the definition.
+Deletion and adjunction of \(1\) are proved separately. Consequently
+\lean{TsangYip.sharp_bound} applies also to lists that already contain
+the unit, and \lean{TsangYip.three_attained} supplies the example.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Entry points in the accompanying source, in order of use.}
+\label{tab:map}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical claim & Lean declaration\\
+\midrule
+Two ranges & \lean{CubeNatural.reduction}\\
+Small bases & \lean{SmallCF.no_cube}\\
+Normalized cofactors & \lean{EightMinors.block}\\
+Common divisor of the eight rows & \lean{EightMinors.obstruction}\\
+Modular obstruction & \lean{CubeObstruction.modular_obstruction}\\
+General certificate estimate & \lean{Cert.Box.checked}\\
+Eight strict bounds & \lean{Cert.analytic}\\
+Assembly of the two ranges & \lean{CubeNatural.reduce_to_bounds}\\
+Eight-square impossibility & \lean{CubeNatural.no_eight_squares}\\
+Separate square formulation & \lean{CubeNatural.standard_statement}\\
+Maximum without the unit & \lean{CubeNatural.exact_dimension}\\
+Necessity of the unit at dimension three & \lean{TsangYip.three_requires_one}\\
+Maximum for distinct positive generators & \lean{TsangYip.exact_dimension}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducing the verification}
+
+The two main finite computations play different roles.
+The continued fraction files evaluate a proved exclusion predicate on
+adjacent intervals. The large-base files check finite algebraic data
+for inequalities holding on an unbounded region. Neither branch
+assumes the output of a separate numerical program. In particular
+the bound \(p>10^5\) is established inside the proof. No hypothesis
+about a search up to a larger cutoff occurs in the final theorem.
+
+From the \lean{lean} directory, the command
+\texttt{python3 -B verify.py --jobs 3} checks the file digests,
+computes the import closure of \lean{TsangYip}, then builds all
+\(275\) source modules in a new temporary directory with warnings
+treated as errors. The worker count may be changed. The driver checks
+the axiom reports of the principal declarations against
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+The source, including the finite data in the proof terms, determines
+the result. The text tables, Python arithmetic checks and recorded
+logs are aids to review. None is imported by the Lean modules.
+
+\paragraph{Scope of review.}
+A successful build verifies the formal statements. The identification
+of the informal question with those statements, the exposition of
+the reductions, and the comparisons with other work require mathematical
+review. The supplemental trace follows the proof bodies of
+\lean{TsangYip.exact_dimension} and \lean{CubeNatural.no_eight_squares}
+to all eight bounds and all sixteen minor certificates. The auxiliary Bézout multipliers are not required.
+
+\paragraph{Disclosure.}
+ChatGPT (OpenAI) was used to develop the mathematical arguments,
+generate Lean proofs and verification scripts, compute certificates,
+draft the manuscript and assist with the literature review. This
+preprint has not been peer reviewed. We make no claim of priority.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{FA}
+F.~Alderliefste, \emph{Alpöge's four-term theorem shows that
+\(x^r+y^r=z^r+w^r\) has only trivial positive solutions \ldots},
+\href{https://hexagonmath.org/2612.00882v1}{Hexagon 2612.00882v1}
+(9 December 2026), withdrawn by the submitter.
+
+\bibitem{DKP}
+A.~Dujella, M.~Kazalicki and V.~Petričević,
+\emph{Seven squares from three numbers},
+\href{https://publi.math.unideb.hu/in-print}{Publ. Math. Debrecen}, to appear,
+\href{https://arxiv.org/abs/2604.08729}{arXiv:2604.08729}.
+
+\bibitem{DSl}
+A.~Dujella and S.~Slijepčević,
+\emph{Five squares from three numbers: effective finiteness},
+Hexagon preprint (15 December 2026),
+\href{https://hexagonmath.org/2612.02334v1}{2612.02334v1}.
+
+\bibitem{DS}
+A.~Dujella and L.~Szalay,
+\emph{Four squares from three numbers},
+preprint (2025), \href{https://arxiv.org/abs/2506.14013}{arXiv:2506.14013}.
+
+\bibitem{Hughes}
+T.~B.~Hughes, \emph{No Diophantine graph contains \(K_{16,16}\)},
+\href{https://mathdiscoveries.org/results/no-k-16-16-in-diophantine-graphs}{Math Discoveries},
+\href{https://mathdiscoveries.org/static/papers/no-k-16-16-in-diophantine-graphs/2026-12-28-v1/no-k-16-16-in-diophantine-graphs-2026-12-28-v1-paper.pdf}{preprint v1}
+(28 December 2026), unrefereed.
+
+\bibitem{TY}
+K.~M.~Tsang and C.~H.~Yip,
+\emph{Bipartite Diophantine tuples and their applications},
+Research in Number Theory \textbf{12} (2026), article 16,
+\href{https://doi.org/10.1007/s40993-026-00709-2}{doi:10.1007/s40993-026-00709-2}.
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\appendix
+\section{Coefficients for the modular argument}\label{app:heads}
+Each column gives \(P_i\), with \(i\) the original label.
+For \(B_\sigma\) replace \(a,b,c,d\) by \(1\), substitute
+\(\sigma_1,\sigma_2,\sigma_3,\sigma_4\) for \(e,f,g,h\), and
+collect coefficients of \(1,p,q,pq,r,pr,qr\) as in \eqref{eq:matrix}.
+This substitution implements the parity reduction of \(bcP_i\).
+
+\begin{center}
+\fontsize{8.4}{9.1}\selectfont
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Monomial & \(P_0\) & \(P_1\) & \(P_2\) & \(P_3\) & \(P_4\) & \(P_7\) & \(P_8\) & \(P_9\)\\
+\midrule
+$fg$ & $-19192$ & $-9899$ & $-25766$ & $-12060$ & $-11960$ & $14731$ & $-4769$ & $-508$\\
+$dh$ & $19719$ & $18438$ & $28521$ & $12755$ & $10000$ & $-3244$ & $3628$ & $2198$\\
+$cefh$ & $-5733$ & $-10047$ & $-3198$ & $-2537$ & $6$ & $-5342$ & $-5395$ & $279$\\
+$cdeg$ & $-1227$ & $-5036$ & $379$ & $-1185$ & $997$ & $-7838$ & $708$ & $-419$\\
+$begh$ & $1920$ & $-1851$ & $-2306$ & $-3655$ & $-176$ & $767$ & $4220$ & $-786$\\
+$bdef$ & $-6860$ & $-10448$ & $1462$ & $29$ & $1596$ & $-6632$ & $-8143$ & $-749$\\
+$bc$ & $35818$ & $51098$ & $43700$ & $34249$ & $22717$ & $-22594$ & $19155$ & $-2627$\\
+$bcdfgh$ & $-8798$ & $-5770$ & $-4160$ & $-2622$ & $1334$ & $954$ & $-3778$ & $-1116$\\
+$ae$ & $-24741$ & $-26496$ & $-25864$ & $-27154$ & $-19339$ & $34905$ & $-15573$ & $2460$\\
+$adefgh$ & $3708$ & $-4504$ & $4842$ & $-4250$ & $3492$ & $2112$ & $1594$ & $1150$\\
+$acgh$ & $4678$ & $640$ & $-7134$ & $-3601$ & $-3428$ & $4638$ & $7001$ & $-2181$\\
+$acdf$ & $2884$ & $4448$ & $-7364$ & $3016$ & $-997$ & $-12222$ & $9740$ & $1596$\\
+$abfh$ & $-2326$ & $-238$ & $-5028$ & $104$ & $-4061$ & $-308$ & $-47$ & $2238$\\
+$abdg$ & $-8286$ & $-3852$ & $-535$ & $2431$ & $1049$ & $-4224$ & $-7329$ & $-39$\\
+$abcefg$ & $33493$ & $24813$ & $31071$ & $17249$ & $14878$ & $-10286$ & $14426$ & $2139$\\
+$abcdeh$ & $-24790$ & $-22277$ & $-32114$ & $-16449$ & $-14777$ & $13616$ & $-8823$ & $-3719$\\
+\midrule
+$rfg$ & $74$ & $91$ & $-6$ & $28$ & $-8$ & $100$ & $52$ & $-1$\\
+$rdh$ & $-74$ & $-91$ & $6$ & $-28$ & $8$ & $-100$ & $-52$ & $1$\\
+$rbc$ & $67$ & $-256$ & $-118$ & $235$ & $169$ & $-240$ & $-40$ & $-137$\\
+$rae$ & $-21$ & $223$ & $148$ & $-135$ & $-142$ & $137$ & $-56$ & $60$\\
+$racgh$ & $-8$ & $2$ & $8$ & $-14$ & $-8$ & $0$ & $-4$ & $6$\\
+$rabfh$ & $32$ & $24$ & $-10$ & $16$ & $4$ & $30$ & $28$ & $-2$\\
+$rabcefg$ & $-96$ & $-104$ & $8$ & $-8$ & $16$ & $-120$ & $-96$ & $-16$\\
+$rabcdeh$ & $96$ & $104$ & $-8$ & $8$ & $-16$ & $120$ & $96$ & $16$\\
+\midrule
+$qfg$ & $-281$ & $290$ & $152$ & $1171$ & $132$ & $-329$ & $-863$ & $131$\\
+$qdh$ & $583$ & $-491$ & $-344$ & $-1296$ & $22$ & $873$ & $1107$ & $-122$\\
+$qcefh$ & $-315$ & $-1755$ & $-837$ & $-84$ & $-147$ & $3$ & $-936$ & $84$\\
+$qcdeg$ & $-86$ & $806$ & $582$ & $-56$ & $130$ & $-402$ & $416$ & $-52$\\
+$qbdef$ & $-3092$ & $636$ & $2596$ & $2810$ & $783$ & $-1647$ & $-4452$ & $826$\\
+$qbc$ & $3219$ & $766$ & $-7385$ & $-5409$ & $-4910$ & $5177$ & $6548$ & $-1892$\\
+$qae$ & $5961$ & $4104$ & $-75$ & $-139$ & $-677$ & $2624$ & $5188$ & $-667$\\
+$qacgh$ & $16$ & $-4$ & $-16$ & $28$ & $16$ & $0$ & $8$ & $-12$\\
+$qacdf$ & $-5194$ & $-2674$ & $6679$ & $3308$ & $4581$ & $-4998$ & $-7030$ & $1779$\\
+$qabfh$ & $-2032$ & $-2026$ & $-267$ & $-624$ & $784$ & $-671$ & $-1001$ & $321$\\
+$qabdg$ & $747$ & $888$ & $-26$ & $745$ & $-550$ & $96$ & $-79$ & $-176$\\
+$qabcefg$ & $1783$ & $1206$ & $520$ & $-817$ & $210$ & $874$ & $2147$ & $-216$\\
+$qabcdeh$ & $-1765$ & $-1090$ & $-452$ & $693$ & $-294$ & $-764$ & $-2085$ & $284$\\
+\midrule
+$qrae$ & $-12$ & $3$ & $12$ & $-21$ & $-12$ & $0$ & $-6$ & $9$\\
+$qracdf$ & $8$ & $-2$ & $-8$ & $14$ & $8$ & $0$ & $4$ & $-6$\\
+\midrule
+$pfg$ & $1746$ & $2107$ & $-202$ & $811$ & $642$ & $-404$ & $2548$ & $-277$\\
+$pdh$ & $-1170$ & $-2332$ & $-437$ & $-832$ & $-396$ & $338$ & $-1767$ & $258$\\
+$pcdeg$ & $2185$ & $5428$ & $2793$ & $1875$ & $736$ & $2815$ & $1773$ & $-458$\\
+$pbegh$ & $201$ & $81$ & $453$ & $-846$ & $585$ & $429$ & $978$ & $42$\\
+$pbdef$ & $-430$ & $-418$ & $-278$ & $452$ & $-358$ & $-686$ & $-860$ & $-24$\\
+$pbc$ & $-6413$ & $-5790$ & $-6842$ & $-1953$ & $-4682$ & $-1720$ & $-4628$ & $1477$\\
+$pae$ & $-1952$ & $-1665$ & $780$ & $2439$ & $-754$ & $-854$ & $-4984$ & $1526$\\
+$pacgh$ & $-510$ & $-1041$ & $-210$ & $-1135$ & $1001$ & $1117$ & $652$ & $-428$\\
+$pacdf$ & $69$ & $602$ & $40$ & $713$ & $-574$ & $-1002$ & $-465$ & $84$\\
+$pabfh$ & $-64$ & $-48$ & $20$ & $-32$ & $-8$ & $-60$ & $-56$ & $4$\\
+$pabdg$ & $5257$ & $2031$ & $4060$ & $-999$ & $3889$ & $-639$ & $4871$ & $-1922$\\
+$pabcefg$ & $253$ & $-192$ & $442$ & $-89$ & $-308$ & $202$ & $-417$ & $606$\\
+$pabcdeh$ & $629$ & $1136$ & $-412$ & $-77$ & $56$ & $328$ & $1437$ & $-524$\\
+\midrule
+$prae$ & $48$ & $36$ & $-15$ & $24$ & $6$ & $45$ & $42$ & $-3$\\
+$prabdg$ & $-32$ & $-24$ & $10$ & $-16$ & $-4$ & $-30$ & $-28$ & $2$\\
+\midrule
+$pqfg$ & $57$ & $837$ & $192$ & $465$ & $-219$ & $-216$ & $-21$ & $-63$\\
+$pqdh$ & $-19$ & $-279$ & $-64$ & $-155$ & $73$ & $72$ & $7$ & $21$\\
+$pqcdeg$ & $105$ & $585$ & $279$ & $28$ & $49$ & $-1$ & $312$ & $-28$\\
+$pqbdef$ & $-67$ & $-27$ & $-151$ & $282$ & $-195$ & $-143$ & $-326$ & $-14$\\
+$pqbc$ & $-682$ & $-1146$ & $-908$ & $-643$ & $420$ & $-271$ & $356$ & $-139$\\
+$pqae$ & $-123$ & $-209$ & $0$ & $-184$ & $144$ & $87$ & $47$ & $8$\\
+$pqacdf$ & $-208$ & $-205$ & $209$ & $421$ & $-313$ & $-590$ & $-885$ & $305$\\
+$pqabdg$ & $1268$ & $1018$ & $223$ & $7$ & $-144$ & $460$ & $1021$ & $-217$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

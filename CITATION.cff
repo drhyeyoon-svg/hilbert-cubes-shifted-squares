@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this proof archive and the accompanying preprint if you use this work."
+type: software
+title: "The exact dimension of multiplicative Hilbert cubes in the shifted squares"
+authors:
+  - family-names: Jang
+    given-names: Hyeyoon
+abstract: >-
+  Lean 4 formalization and reproducibility materials for the case k = 2,
+  n = 1 of Question 1.6 of Tsang and Yip. At most two distinct generators
+  exceed one. Counting the generator one, the maximum dimension is three.
+  The accompanying manuscript has not been peer reviewed.
+keywords:
+  - number theory
+  - multiplicative Hilbert cubes
+  - Diophantine equations
+  - shifted squares
+  - Lean 4

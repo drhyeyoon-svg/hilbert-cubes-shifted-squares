@@ -1,0 +1,19 @@
+import Std
+/- This specification is elaborated before any project module is imported. -/
+namespace Review275
+
+def Good (m : Nat) (xs : List Nat) : Prop :=
+  m > 0 ∧ xs.Nodup ∧ (∀ i ∈ xs, i > 0) ∧
+  ∀ ys : List Nat, ys.Sublist xs → ∃ x : Nat, m * ys.prod + 1 = x * x
+
+def NoEight : Prop :=
+  ∀ m p q r a b c d e f g h : Nat,
+    0 < m → 1 < p → p < q → q < r →
+    m+1 = a*a → m*p+1 = b*b → m*q+1 = c*c → m*r+1 = d*d →
+    m*p*q+1 = e*e → m*p*r+1 = f*f → m*q*r+1 = g*g →
+    m*p*q*r+1 = h*h → False
+
+def Maximum : Prop :=
+  (∀ m xs, Good m xs → xs.length ≤ 3 ∧ (1 ∉ xs → xs.length ≤ 2)) ∧
+  Good 3 [5,8] ∧ Good 3 [1,5,8]
+end Review275

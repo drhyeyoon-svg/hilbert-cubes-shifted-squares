@@ -1,0 +1,42 @@
+import Lean
+import TsangYip
+open Lean
+set_option maxHeartbeats 0
+/- Traverse proof and definition bodies, not the text of imports or #print commands. -/
+run_cmd do
+  let env ← getEnv
+  let names : List String := [--MODULES--]
+  let mut localDecls : NameMap ConstantInfo := {}
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if names.contains mod.toString then
+      for ci in data.constants do
+        localDecls := localDecls.insert ci.name ci
+  let roots := [``TsangYip.exact_dimension, ``CubeNatural.no_eight_squares]
+  let labels := [0,1,2,3,4,7,8,9]
+  let required := [``EightMinors.obstruction, ``EightMinors.block, ``EightMinors.delta6,
+                   ``EightMinors.delta7, ``EightMinors.normalized, ``CubeObstruction.reduced_obstruction,
+                   ``CubeObstruction.modular_obstruction, ``CubeObstruction.cube_obstruction,
+                   ``Cert.analytic, ``SmallCF.exclusion]
+  let checks := (List.range 16).map fun i => Name.str (Name.mkSimple "EightMinors") s!"checked{i}"
+  let zeros := labels.map fun i => Name.str (Name.mkSimple "Cert") s!"zero{i}"
+  for root in roots do
+    let mut stack := [root]
+    let mut seen : NameSet := {}
+    while !stack.isEmpty do
+      let c := stack.head!
+      stack := stack.tail!
+      if !seen.contains c then
+        seen := seen.insert c
+        if let some ci := localDecls.find? c then
+          if let some e := ci.value? true then
+            for k in e.getUsedConstants do
+              if localDecls.contains k && !seen.contains k then
+                stack := k :: stack
+    for k in required ++ checks ++ zeros do
+      unless seen.contains k do
+        throwError "dependency not reached from {root}: {k}"
+    IO.println s!"ROOT {root} reached {seen.toArray.size} local constants via declaration bodies"
+    IO.println s!"REQUIRED {required}"
+    IO.println s!"MINORS {checks}"
+    IO.println s!"COLUMNS {zeros}"
+

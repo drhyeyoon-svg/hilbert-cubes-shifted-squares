@@ -1,0 +1,30 @@
+{
+  "title": "The exact dimension of multiplicative Hilbert cubes in the shifted squares",
+  "creators": [
+    {
+      "name": "Jang, Hyeyoon"
+    }
+  ],
+  "description": "We determine the maximum dimension of a multiplicative Hilbert cube contained in the shifted squares for the case k = 2 and n = 1 of Question 1.6 of Tsang and Yip. At most two distinct generators can exceed one. With the generator 1 allowed, the exact maximum dimension is three. Every three-dimensional presentation contains 1.\n\nFor the nine possible bases below 100, the proof uses a height bound and a continued fraction descent. For larger bases, eight auxiliary integers must vanish, while normalized minors rule out their simultaneous vanishing.\n\nThe archive includes the 22-page preprint, its LaTeX source, the complete formalization in 275 Lean 4.33.1 modules, verification scripts and reproduction instructions. The manuscript is in paper/Hilbert-Cubes-Eight-Preprint.pdf. See REPRODUCE.md for the verification procedure.\n\nChatGPT (OpenAI) assisted with the mathematics, formalization, computation, writing and literature search. Claude (Anthropic) assisted with checking the Lean build and reviewing the manuscript. The preprint has not been peer reviewed. No priority claim is made.\n\nThe manuscript and documentation are licensed under CC BY 4.0, the Lean sources under Apache 2.0, and the Python scripts under the MIT License. See LICENSE.md for the scope of each license.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "multiplicative Hilbert cubes",
+    "shifted squares",
+    "Diophantine equations",
+    "number theory",
+    "determinants",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/s40993-026-00709-2",
+      "relation": "references"
+    }
+  ],
+  "license": "cc-by-4.0"
+}

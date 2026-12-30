@@ -28,7 +28,7 @@ The proof splits into nine possible bases below 100 and a region with $m\ge100$.
 | [TsangYip.lean](lean/TsangYip.lean) | The definition allowing 1, the bound and its attainment |
 | [EightMinors.lean](lean/EightMinors.lean) | Sixteen sign patterns and normalized cofactor identities |
 | [PaperIndex.tsv](checks/PaperIndex.tsv) | Matching declarations and line numbers in the TeX and Lean sources |
-| [Verification record](evidence/README.md) | Build and audit results from the author’s side |
+| [Reproduction guide](REPRODUCE.md) | Build instructions, axiom checks and arithmetic tests |
 
 ## Rebuild
 
@@ -45,4 +45,4 @@ The first command checks file integrity. The second builds all 275 Lean modules,
 
 The claim concerns the single pair $(k,n)=(2,1)$. The proof uses the subset-product structure of a cube. It gives no bound of two or three for arbitrary bipartite Diophantine tuples.
 
-ChatGPT (OpenAI) assisted with the arguments, formalization, computation, writing and literature search. The included Lean run checks the formal statements. The manuscript has not been peer reviewed. No claim of priority is made. Corrections and references to related results are welcome.
+ChatGPT (OpenAI) assisted with the arguments, formalization, computation, writing and literature search. Claude (Anthropic) assisted with checking the Lean build and reviewing the manuscript. The Lean proofs establish the formal statements. The manuscript has not been peer reviewed. No claim of priority is made. Corrections and references to related results are welcome.

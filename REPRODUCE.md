@@ -5,9 +5,9 @@ All paths below are relative to the directory containing this file. The project 
 ## Source and trust boundary
 
 - `paper/Hilbert-Cubes-Eight-Preprint.pdf` is the paper. `paper/Hilbert-Cubes-Eight-Preprint.tex` is a single UTF-8 source file including its bibliography.
-- `lean/` contains the 275 source modules of this edition. The SHA256SUMS inventory covers these and four further files (the build driver, coefficient exporter, toolchain pin and polynomial table), for 279 files in total. The outer manifest covers the paper, Lean files, supplemental checks and evidence. Top-level repository metadata and instructions are outside its scope.
+- `lean/` contains the 275 source modules of this edition. The SHA256SUMS inventory covers these and four further files (the build driver, coefficient exporter, toolchain pin and polynomial table), for 279 files in total. The outer manifest covers every file in `paper/`, `lean/` and `checks/`. Top-level repository metadata and instructions are outside its scope.
 - `checks/PaperIndex.tsv` maps 111 distinct qualified project names used in the LaTeX to source locations. It is a navigation aid. Private names are given as they appear in their source namespaces. `checks/Modules.tsv` lists each source file and its direct imports.
-- `evidence/` records the submitting side's run. A reviewer should generate a fresh record. Text logs, arithmetic scripts, PDF and TSV exports are outside the proof dependency graph. The Lean source files contain the data evaluated by the kernel.
+- The commands below let reviewers generate their own build logs. The arithmetic scripts, logs, PDF and TSV exports are outside the proof dependency graph. The Lean source files contain the data evaluated by the kernel.
 - The claim concerns the published Question 1.6 only at exponent 2 and shift 1. The Lean proof uses the eight labels 0, 1, 2, 3, 4, 7, 8 and 9. The modular proof is in `EightMinors.lean` and `CubeObstruction.lean`. The upper bounds are assembled in `CubeAnalytic.lean` and used by `CubeBridge.lean`. A distinct argument handles the nine possible positive bases below 100.
 
 ## Setup and integrity

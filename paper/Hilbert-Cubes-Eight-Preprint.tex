@@ -49,11 +49,11 @@ Hilbert cubes in the shifted squares\par}
 \end{center}
 \begin{abstract}
 A multiplicative Hilbert cube contained in
-\(\{x^2-1:x\in\mathbb Z_{>0}\}\) has at most two distinct generators greater than one. This is
-sharp. Tsang and Yip allow the generator \(1\), so the maximum
-dimension in their Question~1.6 for \(k=2,\ n=1\) is three, and
-every three-dimensional presentation has \(1\) as a generator. The main assertion is that for
-positive integers \(m\) and \(1<p<q<r\), the eight numbers
+\(\{x^2-1:x\in\mathbb Z_{>0}\}\) has at most two distinct generators greater than one. This bound is
+sharp. Tsang and Yip allow \(1\) among the distinct positive generators.
+For \(k=2,\ n=1\) the maximum dimension in their Question~1.6 is therefore
+three, and every presentation of dimension three includes \(1\).
+We prove that for integers \(m>0\) and \(1<p<q<r\), the eight numbers
 \(mp^iq^jr^\ell+1\), \(i,j,\ell\in\{0,1\}\), cannot all be squares.
 We derive inequalities for the ratios of the generators. For \(m\ge100\)
 these force eight auxiliary integers to vanish. We reduce their residues
@@ -65,8 +65,8 @@ the arithmetic checks in both ranges.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
-We write \(\N_{>0}\) for the positive integers, denoted by \(\mathbb N\) in \cite[\S1]{TY}. Put
-\(\mathcal S=\{x^2-1:x\in\N_{>0}\}\).
+Let \(\N\) denote the positive integers, as in \cite[\S1]{TY}, and put
+\(\mathcal S=\{x^2-1:x\in\N\}\).
 For a positive integer \(m\) and pairwise distinct positive integers
 \(u_1,\ldots,u_d\), let
 \[
@@ -106,9 +106,9 @@ Hereafter \(d\) in an equation involving roots denotes the variable
 with \(d^2=mr+1\). The theorem allows coincidences such as \(r=pq\).
 
 \begin{proof}[Deduction of Theorem~\ref{thm:main} from Theorem~\ref{thm:eight}]
-Choose any three generators greater than one and order them as \(p<q<r\).
+If at least three generators exceed one, order any three of them as \(p<q<r\).
 The eight subsets of these three indices give \eqref{eq:roots}, a
-contradiction. At most one generator equals one. Deleting it leaves
+contradiction. At most one generator equals one. Deleting it, if present, leaves
 all vertex values unchanged. Finally,
 \[
  H^\times(3;1,5,8)=H^\times(3;5,8)=\{3,15,24,120\}.
@@ -118,7 +118,7 @@ This proves sharpness and the assertion about equality.
 \end{proof}
 \subsection{Relation to earlier results}
 
-Tsang and Yip ask for the largest dimension in \(\{x^k-n:x\in\N_{>0}\}\)
+Tsang and Yip ask for the largest dimension in \(\{x^k-n:x\in\N\}\)
 for each fixed \(k\ge2\) and \(n\ne0\). For \(k=2\) and
 \(2\le u_1<\cdots<u_d\), their Theorem~1.10 gives an upper bound
 depending on \(n\) and \(u_1\). The dependence on \(u_1\) persists
@@ -147,8 +147,8 @@ whose three pair products and triple product lie in \(\mathcal S\). Dujella and 
 \cite{DSl} prove effective finiteness when the largest singleton also lies in \(\mathcal S\).
 Their use of small integer forms and a determinant has a parallel here.
 Our obstruction uses normalized minors for sixteen sign patterns.
-Dujella, Kazalicki and Petričević \cite{DKP} prove that the seven nonempty subset
-products of three distinct positive integers cannot all lie in \(\mathcal S\). In \eqref{eq:roots}
+Dujella, Kazalicki and Petričević \cite{DKP} show that no three distinct positive
+integers have all seven nonempty subset products in \(\mathcal S\). In \eqref{eq:roots}
 the extra factor \(m\) occurs once in every product. Absorbing it
 into each generator would introduce \(m^2\) and \(m^3\) in the pair
 and triple products. The empty subset also forces \(m+1\) to be a square.
@@ -176,7 +176,8 @@ mathematical rules for the certificates and the final deductions here.
 The accompanying source is part of the proof. It supplies the long
 polynomial comparisons and exact finite calculations cited by name
 below. A complete verification starts from these sources and needs
-no external search results.
+no external search results. Auxiliary symbols such as \(H\), \(L\) and \(T\)
+may have different meanings in different sections.
 \section{From the eight squares to two ranges}\label{sec:common}
 
 A comparison of opposite faces gives a lower bound for \(p\). The
@@ -263,7 +264,7 @@ now imply
  (p-1)(x+p-1)<4\sqrt m\,pF<(p-1)(x+p+1).
 \end{equation}
 For the lower bound use \(2E>(p-1)(x-p+1)/\sqrt x\) in the norm.
-For the upper bound use the increase of \(s+(p-1)/s\) for
+For the upper bound use the monotonicity of \(s+(p-1)/s\) for
 \(s>\sqrt{p-1}\) at \(s=\sqrt p B/h<\sqrt{x+4}\), followed by
 \(x(x+p+3)^2<(x+4)(x+p+1)^2\). The squared version is
 \lean{CubeInterval.from_cube}.
@@ -379,7 +380,8 @@ If \(m\ge100\) and \(q>8mp\), then \(\xi<1/(4m)\) and
 \eqref{com:near} gives \(0<w<9p/10\) (\lean{CubeNBounds.small_x}).
 Substituting the endpoints in \eqref{com:direct} gives
 \(-6p/m<(p-1)Z+Y^2<0\) (\lean{CubeZDirect.force}). Hence \(Z<0\)
-and \(Y^2>9p/10\). By \eqref{com:balance}, \(D_N>0\), so
+and thus \(Y^2>p-1-6p/m>9p/10\), since \(Z\le-1\).
+By \eqref{com:balance}, \(D_N>0\). Using \(H>0\) and
 \eqref{com:linear} gives \(0\le Y<p/(8m^2)\). This proves
 the implication in \lean{CubeZDirect.large},
 \begin{equation}\label{com:jump}
@@ -391,7 +393,8 @@ Let \(n=16m^3-4m-N\). If \(n=0\), then \(L\) is even and
 \[
  (L/2)^2-\bigl((2m)^2-1\bigr)b^2=1.
 \]
-For \(x^2-(A^2-1)y^2=1\) with \(A>1,\ x>0,\ y\ge0\), either
+For integral solutions of \(x^2-(A^2-1)y^2=1\) with
+\(A\in\Z,\ A>1,\ x>0,\ y\ge0\), either
 \(2A\mid y\) or \(2A\mid Ay-x\). Indeed, for \(y>0\) replace
 \((x,y)\) by \((Ax-(A^2-1)y,Ay-x)\). The first coordinate stays
 positive, the second decreases to zero, and two successive steps
@@ -453,9 +456,11 @@ Under \eqref{com:alt} with \(m\ge100\), we first have \(q>8mp\).
 Thus \eqref{com:jump} gives \(p>2000m^3\), and now \(q>64mp\)
 since the second alternative requires \(k\ge16\).
 With \(r\ge100mpq\) this gives \(\xi<1/(60m)\).
-The bound on \(q\) rules out \(p^2<8q\). In the other case,
-\(k<3m\) and \(1-3\xi<4mk\xi<1+\xi\)
-(\lean{CubeHeightClose.close_to_k}). Hence
+Now \(q<17m^2p\) rules out \(p^2<8q\). In the other case,
+\(4mkp/r<q/r\le1/(100mp)<p/q\), so
+\(1-3\xi<4mk\xi<1+\xi\). Since \(1<T\xi\), we have
+\(4mk<1+1/\xi<1+T<12m^2\), hence \(k<3m\)
+(\lean{CubeHeightClose.close_to_k}). Thus
 \[
  |4m(nk-2m)+k-2m|
   =|kR+T(4mk\xi-1)|<k/8+3T\xi<m .
@@ -923,9 +928,9 @@ and the new norm is $\pm a_1s$. Thus all witness conditions persist.
 The essential sign argument is \lean{SmallCF.linear_step}.
 
 \paragraph{The stopping rule.}
-Each nontrivial step must certify both the exclusion of the terminal
-candidate and the exclusion returned by the next state. A state with
-$a_0=0$ or $U_0=0$ is excluded immediately. If the iteration budget
+Each nontrivial step must exclude both the terminal candidate and the next state.
+If $a_1=0$, neither case admits a witness, so no division by $a_1$ is needed.
+A state with $a_0=0$ or $U_0=0$ is excluded immediately. If the iteration budget
 is exhausted with both entries positive, the checker returns false.
 Induction on the budget therefore proves that a state with a cube
 witness always returns false (\lean{SmallCF.walk_sound}).
@@ -1091,9 +1096,9 @@ All eight roots square to \(1\) modulo \(m\). Put
  U=abce,\qquad V=abdf,\qquad W=acdg,\qquad X=bcdh.
 \]
 Each of these four quantities has square \(1\) modulo \(m\).
-There is a divisor \(n>1\) of \(m\) modulo which each is congruent to
-a sign. Indeed, start
-with \(n=m\). When \(n\mid(u-1)(u+1)\), replace \(n\) by
+There is a divisor \(n>1\) of \(m\) modulo which each of \(U,V,W,X\)
+is congruent to \(1\) or \(-1\). Start with \(n=m\).
+When \(n\mid(u-1)(u+1)\), replace \(n\) by
 \(\gcd(n,u-1)\) if this is greater than one. Otherwise keep \(n\),
 since \(n\mid u+1\). Repeat for the four values in order. Every
 previously established congruence persists. Write
@@ -1114,9 +1119,9 @@ The other factor is an entry of
 \(\mathbf z=(1,p,q,pq,r,pr,qr)^{\mathsf T}\).
 
 Construct \(B_\sigma\) starting with an \(8\times7\) zero matrix.
-In each of the \(62\) rows of the appendix, multiply the coefficient
-vector by \(\sigma_1^E\sigma_2^F\sigma_3^G\sigma_4^H\) and add it
-as a column to the position indexed by the monomial in \(p,q,r\).
+For each of the \(62\) rows in the appendix, multiply its coefficient
+vector by \(\sigma_1^E\sigma_2^F\sigma_3^G\sigma_4^H\) and add the result
+to the column indexed by the corresponding monomial in \(p,q,r\).
 Then
 \begin{equation}\label{eq:matrix}
        bc(P_0,P_1,P_2,P_3,P_4,P_7,P_8,P_9)^{\mathsf T}
@@ -1154,7 +1159,7 @@ gives \(n\mid1\), a contradiction.
 \end{proof}
 
 \begin{remark}\label{rem:five}
-The division in \eqref{eq:normal} is essential to this argument.
+The role of the division in \eqref{eq:normal} is visible modulo \(5\).
 At \(\sigma=(+,-,-,+)\), \(\delta=25\). For the first seven rows,
 \(\Delta_J=377419401746768848350\). Its residue modulo \(5\)
 is zero. The first entry of the integral combination \(W_J\)
@@ -1383,9 +1388,9 @@ gives
 \]
 Bound \(w^\rho\) by \((17m^2)^\kappa\). For \(2a_3\le4\) use
 \(p^{-n}z^{-e}\le(100m)^e/(56m^4)^n\).
-Otherwise use Lemma~\ref{lg:endpoints}. The resulting bounds for
-\(p^{-n}z^{2a_3-4}\) have the form
-\((U m^f)^e/(A m^t)^n\), where the parameters are given by
+For \(2a_3>4\) use the maximum in Lemma~\ref{lg:endpoints}.
+Thus we bound \(p^{-n}z^{2a_3-4}\) by the maximum of
+\((U m^f)^e/(A m^t)^n\) over the choices in the applicable row below.
 \[
 \begin{array}{c|l}
  & (A,t,U,f)\\ \hline
@@ -1423,8 +1428,10 @@ At depth eight recover \(y,\beta\) from \eqref{lg:origin} and check
 the equations, the integral divisibility, and the encoded exponents.
 Collect the monomials from all leaves and compare their signed
 coefficients with the column of \(P_i+mT_i\) after deleting zero
-coefficients. In the original base-\(16\) monomial code, multiplication
-by \(m\) increments the lowest digit. The check in \lean{CertMatch.lean}
+coefficients. The base-\(16\) code for \(x^\beta\prod_{\nu\in I}R_\nu\) is
+\(\sum_{j=0}^3 16^j\beta_j+\sum_{\nu\in I}16^{4+\nu}\), using the vertex
+order \((a,d,c,g,b,f,e,h)\). Multiplication by \(m\) increments the lowest
+digit. The check in \lean{CertMatch.lean}
 ensures that this digit is at most \(14\) before the increment.
 This verifies the connection to the forms used in the congruences.
 
@@ -1513,9 +1520,9 @@ the original column, the final bounds, and \(C_i+J_i<L4^{64}=2^{223}\).
 \bottomrule
 \end{tabular}
 \caption{Counts of entries at all leaves, in all right children, and
-at the root. For each cost \(A\) the last three columns give
-\(1+\lfloor10^6 A/2^{223}\rfloor\), computed from the packed data.
-The formal check compares the exact sum to \(2^{223}\).}
+at the root. The last three columns give \(1+\lfloor10^6 A/2^{223}\rfloor\)
+for each cost \(A\). Applying this rule to the exact sum can give one less than
+adding the displayed components. Lean checks the exact sum.}
 \label{lg:table}
 \end{table}
 
@@ -1611,9 +1618,8 @@ computes the import closure of \lean{TsangYip}, then builds all
 treated as errors. The worker count may be changed. The driver checks
 the axiom reports of the principal declarations against
 \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
-The source, including the finite data in the proof terms, determines
-the result. The text tables, Python arithmetic checks and recorded
-logs are aids to review. None is imported by the Lean modules.
+The proof terms include the finite data. The tables, Python checks and logs
+aid review. No Lean module imports them.
 
 \paragraph{Scope of review.}
 A successful build verifies the formal statements. The identification
@@ -1626,8 +1632,9 @@ to all eight bounds and all sixteen minor certificates. The auxiliary Bézout mu
 \paragraph{Disclosure.}
 ChatGPT (OpenAI) was used to develop the mathematical arguments,
 generate Lean proofs and verification scripts, compute certificates,
-draft the manuscript and assist with the literature review. This
-preprint has not been peer reviewed. We make no claim of priority.
+draft the manuscript and assist with the literature review.
+Claude (Anthropic) was used to check the Lean build and review the manuscript.
+This preprint has not been peer reviewed. We make no claim of priority.
 
 \begingroup
 \small
@@ -1659,10 +1666,10 @@ A.~Dujella and L.~Szalay,
 preprint (2025), \href{https://arxiv.org/abs/2506.14013}{arXiv:2506.14013}.
 
 \bibitem{Hughes}
-T.~B.~Hughes, \emph{No Diophantine graph contains \(K_{16,16}\)},
+T.~B.~Hughes, \emph{No \(K_{16,16}\) in Diophantine graphs},
 \href{https://mathdiscoveries.org/results/no-k-16-16-in-diophantine-graphs}{Math Discoveries},
-\href{https://mathdiscoveries.org/static/papers/no-k-16-16-in-diophantine-graphs/2026-12-28-v1/no-k-16-16-in-diophantine-graphs-2026-12-28-v1-paper.pdf}{preprint v1}
-(28 December 2026), unrefereed.
+\href{https://mathdiscoveries.org/static/papers/no-k-16-16-in-diophantine-graphs/2026-12-30-v2/no-k-16-16-in-diophantine-graphs-2026-12-30-v2-paper.pdf}{preprint v2}
+(30 December 2026), unrefereed.
 
 \bibitem{TY}
 K.~M.~Tsang and C.~H.~Yip,

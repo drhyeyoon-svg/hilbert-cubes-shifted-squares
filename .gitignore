@@ -17,4 +17,3 @@ desktop.ini
 *.fdb_latexmk
 paper/*.log
 *.zip
-!evidence/*.log
